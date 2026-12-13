@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#0E1110">
+  <meta name="theme-color" content="#0A0A0B">
   <title>Static Websites — baymaxdev</title>
-  <meta name="description" content="Standalone HTML, CSS, and JavaScript websites built by baymaxdev and hosted on GitHub Pages.">
+  <meta name="description" content="A curated gallery of standalone HTML, CSS, and JavaScript websites built by baymaxdev.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230E1110'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%237FD1AE' stroke-width='2.5'/%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230A0A0B'/%3E%3Crect x='8' y='8' width='16' height='16' fill='none' stroke='%23DFC7A7' stroke-width='1.75'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -21,7 +21,11 @@
       <a href="./" class="brand" translate="no">baymaxdev</a>
 
       <div class="header-actions">
-        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Search projects">
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Search websites">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
           <span>Search</span>
           <kbd aria-hidden="true">&#8984;&nbsp;K</kbd>
         </button>
@@ -33,51 +37,54 @@
   </header>
 
   <main id="main-content" class="container">
-    <!-- Quiet Opening -->
-    <section class="intro" aria-labelledby="page-title">
-      <h1 id="page-title">Static websites, built from scratch.</h1>
-      <p class="intro-copy">
-        A collection of standalone HTML, CSS, and JavaScript builds hosted directly on GitHub Pages. Open any site or inspect it live below.
+    <!-- Centered Monograph Header (Distinct from project layouts) -->
+    <section class="monograph-head" aria-labelledby="page-title">
+      <h1 id="page-title">Static Websites</h1>
+      <p class="monograph-sub">
+        A quiet collection of standalone HTML, CSS, and JavaScript builds hosted on GitHub Pages.
       </p>
     </section>
 
-    <!-- Artifact-First Showcase Stage -->
-    <section class="showcase" aria-label="Selected website">
-      <div class="showcase-media">
-        <a href="./KIROKU/" class="showcase-frame" id="stage-image-link" aria-label="Open KIROKU">
-          <img
-            src="./KIROKU/images/homePage1.jpg"
-            alt="Night town illustration from the Kiroku homepage"
-            width="1400"
-            height="875"
-            fetchpriority="high"
-            id="stage-image"
-          >
-        </a>
-      </div>
+    <!-- Full-Width Gallery Exhibition Plinth -->
+    <section class="exhibition" aria-label="Selected exhibition">
+      <a href="./KIROKU/" class="plinth-frame" id="stage-image-link" aria-label="Open KIROKU">
+        <img
+          src="./KIROKU/images/homePage1.jpg"
+          alt="Night town illustration from the Kiroku homepage"
+          width="1600"
+          height="686"
+          fetchpriority="high"
+          id="stage-image"
+        >
+      </a>
 
-      <div class="showcase-info">
-        <div class="showcase-meta" id="stage-meta">Catalog, 6 pages, Dec 2025</div>
-        <h2 class="showcase-title" id="stage-title">KIROKU</h2>
-        <p class="showcase-desc" id="stage-desc">
-          A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder, topic guide, and direct AniList search links.
-        </p>
+      <div class="plinth-plaque">
+        <div class="plaque-left">
+          <div class="plaque-heading">
+            <h2 class="plaque-title" id="stage-title">KIROKU</h2>
+            <span class="plaque-meta" id="stage-meta">Catalog, 6 pages, Dec 2025</span>
+          </div>
+          <p class="plaque-desc" id="stage-desc">
+            A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder, topic guide, and direct AniList search links.
+          </p>
+        </div>
 
-        <div class="showcase-stack" id="stage-stack">HTML, CSS, JavaScript</div>
-
-        <div class="showcase-actions">
-          <a href="./KIROKU/" class="btn btn-primary" id="stage-open">Open site</a>
-          <button type="button" class="btn btn-secondary" id="stage-inspect">Live preview</button>
-          <a href="https://github.com/baymaxdev/Static-Wesbites/tree/main/KIROKU" target="_blank" rel="noopener noreferrer" class="btn-link" id="stage-source">View source</a>
+        <div class="plaque-right">
+          <div class="plaque-stack" id="stage-stack">HTML, CSS, JavaScript</div>
+          <div class="plaque-actions">
+            <a href="./KIROKU/" class="btn btn-champagne" id="stage-open">Open site</a>
+            <button type="button" class="btn btn-subtle" id="stage-inspect">Live preview</button>
+            <a href="https://github.com/baymaxdev/Static-Wesbites/tree/main/KIROKU" target="_blank" rel="noopener noreferrer" class="btn-text" id="stage-source">Source</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- Quiet Archive Directory -->
+    <!-- Archive Index -->
     <section class="directory" aria-labelledby="directory-heading">
       <div class="directory-header">
         <div class="directory-heading-wrap">
-          <h2 id="directory-heading">All builds</h2>
+          <h2 id="directory-heading">Archive</h2>
           <span class="directory-count" id="directory-count" aria-live="polite">1 site</span>
         </div>
 
@@ -87,12 +94,12 @@
           </div>
 
           <label class="search-field" for="search-input">
-            <span class="sr-only">Filter builds</span>
+            <span class="sr-only">Filter archive</span>
             <input
               type="search"
               id="search-input"
               name="q"
-              placeholder="Filter builds…"
+              placeholder="Filter archive…"
               autocomplete="off"
               spellcheck="false"
             >
@@ -103,7 +110,7 @@
       <ul id="project-list" class="project-list">
         <noscript>
           <li class="project-item is-active">
-            <a href="./KIROKU/" class="item-main">
+            <a href="./KIROKU/" class="item-select">
               <span class="item-title">KIROKU</span>
               <span class="item-category">Catalog</span>
             </a>
@@ -146,8 +153,8 @@
         </div>
 
         <div class="drawer-actions">
-          <a id="drawer-external" href="./KIROKU/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Open in new tab</a>
-          <button type="button" class="btn btn-secondary btn-sm" id="drawer-close" aria-label="Close live preview">Close</button>
+          <a id="drawer-external" href="./KIROKU/" target="_blank" rel="noopener noreferrer" class="btn btn-champagne btn-sm">Open in new tab</a>
+          <button type="button" class="btn btn-subtle btn-sm" id="drawer-close" aria-label="Close live preview">Close</button>
         </div>
       </div>
 
