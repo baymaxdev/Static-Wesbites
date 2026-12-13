@@ -12,8 +12,8 @@ const PROJECTS = [
     pageCount: 6,
     path: "./KIROKU/",
     folder: "KIROKU",
-    image: "./KIROKU/images/homePage1.jpg",
-    imageAlt: "Night town illustration from the Kiroku homepage",
+    image: "./assets/kiroku-cover.jpg",
+    imageAlt: "Moonlit wooden library overlooking a calm canal representing Kiroku",
     description:
       "A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder, topic guide, and direct AniList search links.",
     stack: ["HTML", "CSS", "JavaScript"]
