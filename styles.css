@@ -1,27 +1,28 @@
 /*
- * Palette: Gallery Obsidian & Cobalt
- * Canvas:          #0A0A0B
- * Plinth Surface:  #141416
- * Hover Surface:   #1C1C20
- * Alabaster Ink:   #F2F0EB
- * Pewter Muted:    #9C9A95
- * Gallery Cobalt:  #6E99F5 / #8AB0FA
+ * Palette: Warm Obsidian & Venetian Crimson
+ * Canvas:            #0B0A0A
+ * Plinth Surface:    #151313
+ * Hover Surface:     #1E1B1B
+ * Alabaster Ink:     #F2F0EB
+ * Warm Pewter:       #A69E98
+ * Subtle Pewter:     #8A827C
+ * Venetian Crimson:  #E05A4E / #ED7469
  */
 
 :root {
-  --bg: #0A0A0B;
-  --surface: #141416;
-  --surface-hover: #1C1C20;
-  --surface-deep: #050506;
+  --bg: #0B0A0A;
+  --surface: #151313;
+  --surface-hover: #1E1B1B;
+  --surface-deep: #070606;
 
   --ink: #F2F0EB;
-  --ink-muted: #9C9A95;
-  --ink-subtle: #6E6C68;
+  --ink-muted: #A69E98;
+  --ink-subtle: #8A827C;
 
-  --accent: #6E99F5;
-  --accent-hover: #8AB0FA;
-  --accent-ink: #080C14;
-  --accent-soft: rgba(110, 153, 245, 0.13);
+  --accent: #E05A4E;
+  --accent-hover: #ED7469;
+  --accent-ink: #120B0A;
+  --accent-soft: rgba(224, 90, 78, 0.13);
 
   --border: rgba(242, 240, 235, 0.09);
   --border-strong: rgba(242, 240, 235, 0.18);
@@ -66,7 +67,7 @@ body {
   display: flex;
   flex-direction: column;
   caret-color: var(--accent);
-  -webkit-tap-highlight-color: rgba(110, 153, 245, 0.2);
+  -webkit-tap-highlight-color: rgba(224, 90, 78, 0.22);
 }
 
 main {
@@ -141,7 +142,7 @@ button {
   position: sticky;
   top: 0;
   z-index: 40;
-  background-color: rgba(10, 10, 11, 0.88);
+  background-color: rgba(11, 10, 10, 0.88);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
