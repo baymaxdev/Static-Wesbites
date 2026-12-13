@@ -856,6 +856,123 @@ button {
   color: var(--ink-muted);
 }
 
+/* Coming Soon Section (KAIRO Terminal Card) */
+.coming-soon {
+  padding-top: clamp(2.75rem, 5vw, 4rem);
+  padding-bottom: clamp(3rem, 6vw, 4.75rem);
+  border-bottom: 1px solid var(--border);
+}
+
+.terminal-card {
+  position: relative;
+  aspect-ratio: 21 / 9;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #11100E;
+  background-image:
+    radial-gradient(ellipse at 50% 45%, rgba(242, 169, 59, 0.08) 0%, rgba(17, 16, 14, 0) 68%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.018) 0px,
+      rgba(255, 255, 255, 0.018) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  border: 1px solid rgba(242, 169, 59, 0.22);
+  box-shadow: var(--shadow-plinth);
+  display: flex;
+  flex-direction: column;
+}
+
+.terminal-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1.25rem;
+  background-color: rgba(242, 169, 59, 0.05);
+  border-bottom: 1px solid rgba(242, 169, 59, 0.16);
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  letter-spacing: 0.08em;
+  color: #B59563;
+}
+
+.terminal-bar-left {
+  color: #F2A93B;
+}
+
+.terminal-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  gap: clamp(1.1rem, 2.5vw, 1.75rem);
+}
+
+.terminal-pixel-title {
+  margin: 0;
+  font-family: "Press Start 2P", ui-monospace, monospace;
+  font-size: clamp(1.4rem, 4vw, 3.1rem);
+  line-height: 1.2;
+  letter-spacing: 0.08em;
+  color: #F2A93B;
+  text-shadow: 0 0 18px rgba(242, 169, 59, 0.28);
+}
+
+.terminal-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: clamp(0.72rem, 1.3vw, 0.88rem);
+  color: #E8D5B5;
+  text-align: left;
+  max-width: 100%;
+}
+
+.terminal-lines p {
+  margin: 0;
+}
+
+.t-prompt {
+  color: #F2A93B;
+}
+
+.t-muted {
+  color: #9E8A6B;
+}
+
+.t-cursor {
+  display: inline-block;
+  width: 0.55em;
+  height: 1.05em;
+  vertical-align: -0.15em;
+  background-color: #F2A93B;
+  animation: term-blink 1.1s steps(2, start) infinite;
+}
+
+@keyframes term-blink {
+  to {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 880px) {
+  .terminal-card {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+@media (max-width: 600px) {
+  .terminal-bar-right {
+    display: none;
+  }
+}
+
 /* Responsive */
 @media (max-width: 880px) {
   .plinth-frame {
