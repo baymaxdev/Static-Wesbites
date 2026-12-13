@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11100E">
+  <title>KAIRO (回路) — Coming Soon &amp; Concept</title>
+  <meta name="description" content="Concept specification and coming soon page for KAIRO, an interactive browser terminal and mini desktop OS.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2311100E'/%3E%3Crect x='2' y='2' width='28' height='28' rx='3' fill='none' stroke='%23F2A93B' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='monospace' font-size='14' font-weight='bold' fill='%23F2A93B'%3E%3E_%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <header class="top-bar">
+    <div class="container bar-inner">
+      <div class="bar-left">
+        <a href="../" class="back-link">&larr; Static Archive</a>
+        <span class="bar-sep" aria-hidden="true">/</span>
+        <span class="bar-name" translate="no">KAIRO // 回路</span>
+      </div>
+
+      <nav class="bar-nav" aria-label="Document sections">
+        <a href="#concept">Concept</a>
+        <a href="#commands">Commands</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="https://github.com/baymaxdev/Static-Wesbites/blob/main/KAIRO/IDEA.md" target="_blank" rel="noopener noreferrer" class="nav-doc">IDEA.md</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Terminal Coming Soon Hero -->
+    <section class="hero-console" aria-labelledby="hero-title">
+      <div class="console-chrome">
+        <span class="chrome-title" translate="no">TTY0 &middot; KAIRO v0.1 SPEC</span>
+        <span class="chrome-status" translate="no">STATUS: IN DEVELOPMENT</span>
+      </div>
+
+      <div class="console-body">
+        <p class="pixel-badge" translate="no">COMING SOON</p>
+        <h1 id="hero-title" translate="no">KAIRO <span class="kanji">回路</span></h1>
+        <p class="hero-lead">
+          An interactive Unix-style browser terminal and lightweight mini desktop OS, built hands-on with Vite and vanilla web APIs.
+        </p>
+
+        <div class="prompt-preview" translate="no">
+          <p><span class="t-amber">guest@kairo:~$</span> cat /etc/etymology.txt</p>
+          <p class="t-muted">&gt; 回路 (kairo) — circuit, loop, pathway. Five letters, two syllables, built for the command line.<span class="t-cursor" aria-hidden="true"></span></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01. Concept -->
+    <section id="concept" class="spec-section" aria-labelledby="h-concept">
+      <h2 id="h-concept">Concept</h2>
+      <p>
+        <strong>KAIRO</strong> treats the browser like a small, tactile computer. Visitors land directly in a working command prompt where they can explore a virtual filesystem, run real commands, switch hardware-inspired color themes, launch draggable mini-windows, and jump straight to other sites in this archive (such as <code>open kiroku</code>).
+      </p>
+      <p>
+        This page serves as the live concept specification and placeholder while KAIRO is being built. Once Milestone 1 ships, this page will be replaced by the working Vite application.
+      </p>
+    </section>
+
+    <!-- 02. Stack & Architecture -->
+    <section id="stack" class="spec-section" aria-labelledby="h-stack">
+      <h2 id="h-stack">Stack &amp; Architecture</h2>
+      <p>
+        Built with <strong>Vite</strong> (Vanilla JavaScript or TypeScript). Unlike content-heavy blogs where Astro shines, KAIRO is a stateful interactive client app—handling a command parser, virtual filesystem tree, keyboard history, tab-completion, and window z-index management—while still outputting a clean static build (<code>base: './'</code>) for GitHub Pages.
+      </p>
+
+      <pre class="code-tree" aria-label="Planned directory structure"><code translate="no">KAIRO/
+├── IDEA.md
+├── index.html
+├── package.json
+├── vite.config.js
+└── src/
+    ├── main.js              # Boot sequence &amp; app initialization
+    ├── styles/
+    │   ├── base.css         # Tokens, themes, typography, reduced-motion
+    │   ├── terminal.css     # Prompt, output stream, cursor
+    │   └── windows.css      # Draggable mini-OS window frames
+    ├── shell/
+    │   ├── parser.js        # Tokenizes input (command, args, flags)
+    │   ├── commands.js      # Registry of built-in commands
+    │   ├── history.js       # Up/Down arrow history + localStorage
+    │   └── autocomplete.js  # Tab completion for commands &amp; file paths
+    ├── fs/
+    │   └── vfs.js           # Virtual filesystem tree (/home/guest, projects, notes)
+    └── apps/
+        ├── windowManager.js # Drag, focus/z-index, minimize, close
+        └── miniApps.js      # About card, Scratchpad (localStorage), mini-game</code></pre>
+    </section>
+
+    <!-- 03. Visual Themes -->
+    <section id="themes" class="spec-section" aria-labelledby="h-themes">
+      <h2 id="h-themes">Planned Themes</h2>
+      <p>
+        Switchable at runtime via <code>theme &lt;name&gt;</code> and persisted in <code>localStorage</code>, with an optional scanline toggle (<code>crt on</code> / <code>crt off</code>) that automatically disables under <code>prefers-reduced-motion</code>.
+      </p>
+
+      <div class="theme-grid">
+        <article class="theme-chip">
+          <div class="swatch-row">
+            <span class="swatch" style="background:#11100E"></span>
+            <span class="swatch" style="background:#F2A93B"></span>
+          </div>
+          <h3 translate="no">amber</h3>
+          <p>Warm phosphor amber on matte charcoal (default).</p>
+        </article>
+
+        <article class="theme-chip">
+          <div class="swatch-row">
+            <span class="swatch" style="background:#0A0F0B"></span>
+            <span class="swatch" style="background:#6EE7A0"></span>
+          </div>
+          <h3 translate="no">phosphor</h3>
+          <p>Classic soft terminal green on deep black.</p>
+        </article>
+
+        <article class="theme-chip">
+          <div class="swatch-row">
+            <span class="swatch" style="background:#F4F1EA"></span>
+            <span class="swatch" style="background:#1A1816"></span>
+          </div>
+          <h3 translate="no">paper</h3>
+          <p>High-contrast monochrome e-ink / Swiss manual mode.</p>
+        </article>
+
+        <article class="theme-chip">
+          <div class="swatch-row">
+            <span class="swatch" style="background:#0C1117"></span>
+            <span class="swatch" style="background:#7CC4FA"></span>
+          </div>
+          <h3 translate="no">ice</h3>
+          <p>Crisp steel-blue technical console.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04. Planned Command Set -->
+    <section id="commands" class="spec-section" aria-labelledby="h-commands">
+      <h2 id="h-commands">Planned Commands &amp; Features</h2>
+
+      <div class="command-groups">
+        <div class="cmd-group">
+          <h3>Shell Essentials</h3>
+          <dl class="cmd-list">
+            <div><dt translate="no">help</dt><dd>List available commands and usage hints</dd></div>
+            <div><dt translate="no">ls / cd / pwd / tree</dt><dd>Navigate the virtual filesystem</dd></div>
+            <div><dt translate="no">cat &lt;file&gt;</dt><dd>Read files like <code>about.txt</code> or <code>projects/kiroku.txt</code></dd></div>
+            <div><dt translate="no">neofetch</dt><dd>Show KAIRO ASCII emblem and live browser specs</dd></div>
+            <div><dt translate="no">open &lt;site&gt;</dt><dd>Jump directly to other builds (e.g., <code>open kiroku</code>)</dd></div>
+            <div><dt translate="no">clear / whoami / date</dt><dd>Standard interactive shell utilities</dd></div>
+          </dl>
+        </div>
+
+        <div class="cmd-group">
+          <h3>Power-User &amp; Mini OS Layer</h3>
+          <dl class="cmd-list">
+            <div><dt translate="no">↑ / ↓ History</dt><dd>Cycle through previous commands saved locally</dd></div>
+            <div><dt translate="no">Tab Autocomplete</dt><dd>Complete command names and virtual paths</dd></div>
+            <div><dt translate="no">theme &lt;name&gt;</dt><dd>Switch between amber, phosphor, paper, and ice</dd></div>
+            <div><dt translate="no">win notes</dt><dd>Draggable scratchpad backed by <code>localStorage</code></dd></div>
+            <div><dt translate="no">win projects</dt><dd>Visual launcher window for this archive</dd></div>
+            <div><dt translate="no">win snake</dt><dd>Playable terminal/canvas mini-game</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05. Co-Building Roadmap -->
+    <section id="roadmap" class="spec-section" aria-labelledby="h-roadmap">
+      <h2 id="h-roadmap">Co-Building Roadmap</h2>
+      <p>
+        Unlike the main archive homepage and KIROKU, KAIRO is planned as a hands-on build paired with AI review and guidance:
+      </p>
+
+      <div class="table-wrap">
+        <table class="roadmap-table">
+          <thead>
+            <tr>
+              <th>Milestone</th>
+              <th>Hands-On Build</th>
+              <th>AI Pair-Programming</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="col-ms">1. Vite Setup &amp; Boot</td>
+              <td>Initialize Vite, set <code>base: './'</code>, wire prompt input &amp; output log</td>
+              <td>Explain config, review structure, debug setup</td>
+            </tr>
+            <tr>
+              <td class="col-ms">2. Virtual FS &amp; Parser</td>
+              <td>Build <code>vfs.js</code> tree and command parser (<code>cd</code>, <code>ls</code>, <code>cat</code>)</td>
+              <td>Pair on edge cases (<code>..</code>, relative paths, errors)</td>
+            </tr>
+            <tr>
+              <td class="col-ms">3. UX Polish &amp; Themes</td>
+              <td>Add command history, Tab completion, and CSS variable themes</td>
+              <td>Audit contrast, keyboard nav, and mobile layout</td>
+            </tr>
+            <tr>
+              <td class="col-ms">4. Window Manager</td>
+              <td>Implement pointer dragging and z-index focus stacking</td>
+              <td>Help structure window state &amp; mobile fallback</td>
+            </tr>
+            <tr>
+              <td class="col-ms">5. Ship to Archive</td>
+              <td>Test across viewports, register KAIRO in root <code>projects.js</code></td>
+              <td>Design KAIRO's final exhibition card &amp; verify deploy</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><a href="../">&larr; Return to Static Websites Archive</a></p>
+      <p class="footer-meta" translate="no">KAIRO (回路) &middot; Placeholder Concept Page</p>
+    </div>
+  </footer>
+
+</body>
+</html>
