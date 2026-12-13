@@ -157,40 +157,47 @@
       <rect x="207" y="0" width="69" height="4" rx="1" fill="#8DB3E2"/>
 
       <!-- Card Header Metadata -->
-      <text x="20" y="34" fill="#9EB3C2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="2.2">EX LIBRIS</text>
-      <text x="256" y="34" text-anchor="end" fill="#EFB1B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" letter-spacing="1.5">SEC. IV</text>
-      <line x1="20" y1="48" x2="256" y2="48" stroke="#F3F1EC" stroke-opacity="0.12" stroke-width="1"/>
+      <text x="20" y="31" fill="#9EB3C2" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="2">ON THE SHELF</text>
+      <text x="256" y="31" text-anchor="end" fill="#EFB1B8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" letter-spacing="1.2">KIROKU</text>
+      <line x1="20" y1="43" x2="256" y2="43" stroke="#F3F1EC" stroke-opacity="0.12" stroke-width="1"/>
 
-      <!-- Archival Catalog Lines -->
-      <g font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#F3F1EC" fill-opacity="0.72">
-        <text x="20" y="74">INDEX</text>
-        <text x="256" y="74" text-anchor="end" fill="#9EB3C2">ANILIST CURATED</text>
+      <!-- Featured Titles from Kiroku's Shelf -->
+      <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="11.5">
+        <circle cx="24" cy="62" r="3" fill="#EFB1B8"/>
+        <text x="35" y="66" fill="#F3F1EC" fill-opacity="0.9">One Piece</text>
+        <text x="256" y="66" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">ANIME</text>
 
-        <text x="20" y="98">MEDIUMS</text>
-        <text x="256" y="98" text-anchor="end" fill="#9EB3C2">JP · KR · CN</text>
+        <circle cx="24" cy="83" r="3" fill="#6EC4B4"/>
+        <text x="35" y="87" fill="#F3F1EC" fill-opacity="0.9">Vagabond</text>
+        <text x="256" y="87" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MANGA</text>
 
-        <text x="20" y="122">EDITION</text>
-        <text x="256" y="122" text-anchor="end" fill="#9EB3C2">06 PAGES</text>
+        <circle cx="24" cy="104" r="3" fill="#E5B96E"/>
+        <text x="35" y="108" fill="#F3F1EC" fill-opacity="0.9">Solo Leveling</text>
+        <text x="256" y="108" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MANHWA</text>
+
+        <circle cx="24" cy="125" r="3" fill="#8DB3E2"/>
+        <text x="35" y="129" fill="#F3F1EC" fill-opacity="0.9">Magic Emperor</text>
+        <text x="256" y="129" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5">MANHUA</text>
       </g>
 
       <!-- Stylized Minimalist Archival Barcode Strip -->
-      <g transform="translate(20, 140)" fill="#F3F1EC" fill-opacity="0.28">
-        <rect x="0" y="0" width="2" height="16"/>
-        <rect x="5" y="0" width="5" height="16"/>
-        <rect x="13" y="0" width="2" height="16"/>
-        <rect x="19" y="0" width="3" height="16"/>
-        <rect x="26" y="0" width="6" height="16"/>
-        <rect x="36" y="0" width="2" height="16"/>
-        <rect x="42" y="0" width="4" height="16"/>
-        <rect x="50" y="0" width="2" height="16"/>
-        <rect x="56" y="0" width="5" height="16"/>
-        <rect x="65" y="0" width="2" height="16"/>
-        <rect x="71" y="0" width="3" height="16"/>
-        <rect x="79" y="0" width="6" height="16"/>
-        <rect x="89" y="0" width="2" height="16"/>
-        <rect x="95" y="0" width="4" height="16"/>
+      <g transform="translate(20, 144)" fill="#F3F1EC" fill-opacity="0.28">
+        <rect x="0" y="0" width="2" height="14"/>
+        <rect x="5" y="0" width="5" height="14"/>
+        <rect x="13" y="0" width="2" height="14"/>
+        <rect x="19" y="0" width="3" height="14"/>
+        <rect x="26" y="0" width="6" height="14"/>
+        <rect x="36" y="0" width="2" height="14"/>
+        <rect x="42" y="0" width="4" height="14"/>
+        <rect x="50" y="0" width="2" height="14"/>
+        <rect x="56" y="0" width="5" height="14"/>
+        <rect x="65" y="0" width="2" height="14"/>
+        <rect x="71" y="0" width="3" height="14"/>
+        <rect x="79" y="0" width="6" height="14"/>
+        <rect x="89" y="0" width="2" height="14"/>
+        <rect x="95" y="0" width="4" height="14"/>
       </g>
-      <text x="256" y="153" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" letter-spacing="1.6">KRK-001</text>
+      <text x="256" y="155" text-anchor="end" fill="#6F8699" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" letter-spacing="1.4">ANILIST</text>
     </g>
 
     <!-- Far-Right Vertical Japanese Editorial Margin Column (蔵書・記録) -->
