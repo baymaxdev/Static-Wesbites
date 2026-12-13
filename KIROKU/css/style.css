@@ -303,15 +303,22 @@ ul {
   gap: 1rem;
 }
 
-.hero-visual img {
+.hero-visual {
   width: 100%;
   max-width: 390px;
-  height: auto;
   max-height: 540px;
-  object-fit: cover;
   margin: 0 auto;
+  overflow: hidden;
   border-radius: var(--radius);
   border: 1px solid rgba(239, 177, 184, 0.35);
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.12);
+  transform-origin: center;
 }
 
 /* Section Headers */
@@ -494,7 +501,7 @@ ul {
     font-size: 2.4rem;
   }
 
-  .hero-visual img {
+  .hero-visual {
     height: 280px;
   }
 
