@@ -12,8 +12,8 @@ const PROJECTS = [
     pageCount: 6,
     path: "./KIROKU/",
     folder: "KIROKU",
-    image: "./assets/kiroku-cover.jpg",
-    imageAlt: "Moonlit wooden library overlooking a calm canal representing Kiroku",
+    image: "./assets/kiroku-card.svg",
+    imageAlt: "KIROKU brand cover featuring its four-medium shelf emblem for Anime, Manga, Manhwa, and Manhua",
     description:
       "A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder, topic guide, and direct AniList search links.",
     stack: ["HTML", "CSS", "JavaScript"]
