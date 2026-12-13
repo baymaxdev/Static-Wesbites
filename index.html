@@ -3,224 +3,240 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Static Archive | baymaxdev</title>
-  <meta name="description" content="A curated dark editorial archive of static HTML, CSS, and JavaScript websites built by baymaxdev.">
+  <title>BAYMAXDEV // STATIC INDEX</title>
+  <meta name="description" content="Architectural dark index of static HTML, CSS, and JavaScript websites built by baymaxdev.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161513'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%23D4A373' stroke-width='1.5'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23F4F0EA'%3ES%3C/text%3E%3C/svg%3E">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230B0B0C'/%3E%3Crect x='4' y='4' width='10' height='10' fill='%23FF4D1C'/%3E%3Crect x='18' y='18' width='10' height='10' fill='%23F5F5F3'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-  <div class="grain" aria-hidden="true"></div>
-
-  <header class="masthead">
-    <div class="container masthead-inner">
-      <div class="masthead-left">
-        <a href="./" class="site-mark">baymaxdev</a>
-        <span class="masthead-sep" aria-hidden="true">/</span>
-        <span class="masthead-section">Static Archive</span>
-      </div>
-
-      <nav class="masthead-nav" aria-label="Primary">
-        <a href="#featured">Featured</a>
-        <a href="#directory">Directory</a>
-        <a href="#notes">Notes</a>
-        <a href="https://github.com/baymaxdev/Static-Wesbites" target="_blank" rel="noopener noreferrer" class="nav-external">
-          GitHub <span aria-hidden="true">&#8599;</span>
+  <div class="app-shell">
+    <!-- Fixed Architectural Left Rail -->
+    <aside class="rail" aria-label="Archive navigation and controls">
+      <div class="rail-top">
+        <a href="./" class="brand-block">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-text">
+            <strong>BAYMAXDEV</strong>
+            <span>STATIC ARCHIVE</span>
+          </span>
         </a>
-      </nav>
-    </div>
-  </header>
-
-  <main>
-    <!-- Hero / Editorial Header -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="hero-kicker">Vol. 01 &middot; Self-Contained Web Builds</p>
-          <h1 class="hero-title">
-            A working archive of static sites built by hand.
-          </h1>
-          <p class="hero-lead">
-            Every directory in this repository is a standalone HTML, CSS, and JavaScript project hosted directly on GitHub Pages. Open any build live or inspect it right inside the archive.
-          </p>
-          <div class="hero-actions">
-            <a href="#directory" class="btn btn-brass">Browse Directory</a>
-            <button type="button" class="btn btn-ghost" id="hero-preview-btn">Preview Latest Build</button>
-          </div>
-        </div>
-
-        <aside class="ledger" aria-label="Archive specifications">
-          <div class="ledger-header">
-            <span>Archive Ledger</span>
-            <span class="ledger-status">Live</span>
-          </div>
-          <dl class="ledger-list">
-            <div class="ledger-row">
-              <dt>Published Sites</dt>
-              <dd id="stat-count">01</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Total Pages</dt>
-              <dd id="stat-pages">06</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Runtime</dt>
-              <dd>Static / Zero-Build</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Host</dt>
-              <dd>GitHub Pages</dd>
-            </div>
-            <div class="ledger-row">
-              <dt>Latest Entry</dt>
-              <dd id="stat-updated">Dec 2025</dd>
-            </div>
-          </dl>
-        </aside>
+        <button type="button" class="cmd-trigger" id="cmd-trigger" aria-label="Open command palette">
+          <span>Search</span>
+          <kbd>&#8984;K</kbd>
+        </button>
       </div>
-    </section>
 
-    <!-- Featured Build Spotlight -->
-    <section id="featured" class="section featured-section" aria-labelledby="featured-heading">
-      <div class="container">
-        <div class="section-bar">
-          <h2 id="featured-heading" class="section-title">Featured Build</h2>
-          <span class="section-code">ENTRY 01</span>
-        </div>
-
-        <div id="featured-slot" class="featured-frame">
+      <div class="rail-section">
+        <div class="rail-label">INDEX FILTERS</div>
+        <div class="rail-filters" id="filter-group" role="group" aria-label="Filter by category">
           <!-- Populated by projects.js -->
         </div>
       </div>
-    </section>
 
-    <!-- Full Archive Directory -->
-    <section id="directory" class="section directory-section" aria-labelledby="directory-heading">
-      <div class="container">
-        <div class="section-bar">
-          <h2 id="directory-heading" class="section-title">Project Directory</h2>
-          <span class="section-code" id="directory-count">1 ITEM</span>
+      <div class="rail-section">
+        <div class="rail-label">TELEMETRY</div>
+        <dl class="rail-stats">
+          <div>
+            <dt>BUILDS</dt>
+            <dd id="stat-count">01</dd>
+          </div>
+          <div>
+            <dt>PAGES</dt>
+            <dd id="stat-pages">06</dd>
+          </div>
+          <div>
+            <dt>HOST</dt>
+            <dd>GH-PAGES</dd>
+          </div>
+          <div>
+            <dt>LOCAL TIME</dt>
+            <dd id="rail-clock">--:--:--</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="rail-bottom">
+        <a href="https://github.com/baymaxdev/Static-Wesbites" target="_blank" rel="noopener noreferrer" class="rail-link">
+          <span>GITHUB REPOSITORY</span>
+          <span aria-hidden="true">&#8599;</span>
+        </a>
+        <p class="rail-note">
+          Pure HTML, CSS, and JS builds. Register new folders in <code>projects.js</code>.
+        </p>
+      </div>
+    </aside>
+
+    <!-- Main Full-Bleed Exhibition Workspace -->
+    <main class="workspace">
+      <!-- Top Architectural Banner -->
+      <header class="banner">
+        <div class="banner-strip">
+          <span>DIR://STATIC-WESBITES</span>
+          <span class="strip-live"><i class="live-dot" aria-hidden="true"></i> DEPLOYED ON MAIN</span>
+          <span id="banner-date">REV 2026</span>
         </div>
 
-        <div class="toolbar" aria-label="Filter and view controls">
-          <div class="filter-group" id="filter-group" role="group" aria-label="Filter by category">
-            <!-- Populated by projects.js -->
+        <div class="banner-headline">
+          <h1>STATIC<br>WEBSITES<span class="accent-period">.</span></h1>
+          <p class="banner-summary">
+            A growing directory of standalone front-end sites. Select any entry below to inspect its live build, view source, or launch it in full screen.
+          </p>
+        </div>
+      </header>
+
+      <!-- Active Project Exhibition Stage -->
+      <section class="stage" aria-label="Selected project spotlight">
+        <div class="stage-visual" id="stage-visual">
+          <div class="stage-topbar">
+            <span class="stage-code" id="stage-code">01 / CATALOG</span>
+            <span class="stage-url" id="stage-url">baymaxdev.github.io/Static-Wesbites/KIROKU/</span>
           </div>
 
-          <div class="toolbar-right">
-            <label class="search-box" for="search-input">
-              <span class="sr-only">Search projects</span>
-              <input
-                type="search"
-                id="search-input"
-                placeholder="Search title, stack..."
-                autocomplete="off"
-              >
-              <kbd class="search-kbd" aria-hidden="true">/</kbd>
-            </label>
+          <a href="./KIROKU/" class="stage-image-wrap" id="stage-image-link" aria-label="Open KIROKU">
+            <img src="./KIROKU/images/homePage1.jpg" alt="Kiroku homepage artwork" id="stage-image">
+            <div class="stage-image-hud" aria-hidden="true">
+              <span>LAUNCH LIVE SITE &#8599;</span>
+            </div>
+          </a>
+        </div>
 
-            <div class="view-toggle" role="group" aria-label="Layout view">
-              <button type="button" class="view-btn" data-view="cards" aria-pressed="true">Cards</button>
-              <button type="button" class="view-btn" data-view="list" aria-pressed="false">Index</button>
+        <div class="stage-details">
+          <div class="stage-details-top">
+            <div class="stage-kicker" id="stage-kicker">SELECTED ENTRY &middot; DEC 2025</div>
+            <h2 class="stage-title" id="stage-title">KIROKU</h2>
+            <p class="stage-desc" id="stage-desc">
+              A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder and direct AniList links.
+            </p>
+          </div>
+
+          <div class="stage-specs" id="stage-specs">
+            <div class="spec-cell">
+              <span class="spec-label">DIRECTORY</span>
+              <span class="spec-val" id="spec-dir">/KIROKU/</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">PAGES</span>
+              <span class="spec-val" id="spec-pages">06 HTML</span>
+            </div>
+            <div class="spec-cell">
+              <span class="spec-label">STACK</span>
+              <span class="spec-val" id="spec-stack">HTML / CSS / JS</span>
             </div>
           </div>
+
+          <div class="stage-actions">
+            <a href="./KIROKU/" class="btn-signal" id="stage-open">
+              <span>OPEN SITE</span>
+              <span aria-hidden="true">&#8599;</span>
+            </a>
+            <button type="button" class="btn-outline" id="stage-inspect">
+              INSPECT LIVE
+            </button>
+            <a href="https://github.com/baymaxdev/Static-Wesbites/tree/main/KIROKU" target="_blank" rel="noopener noreferrer" class="btn-outline" id="stage-source">
+              SOURCE
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Architectural Index Table -->
+      <section class="index-section" aria-labelledby="index-heading">
+        <div class="index-bar">
+          <div class="index-bar-left">
+            <h2 id="index-heading">PROJECT INDEX</h2>
+            <span class="index-counter" id="directory-count">01 ENTRY</span>
+          </div>
+
+          <label class="inline-search" for="search-input">
+            <span class="sr-only">Filter index</span>
+            <input
+              type="search"
+              id="search-input"
+              placeholder="Filter index..."
+              autocomplete="off"
+            >
+          </label>
         </div>
 
-        <div id="project-container" class="projects-cards" data-view="cards">
+        <div class="index-columns" aria-hidden="true">
+          <span>NO.</span>
+          <span>PROJECT</span>
+          <span>CATEGORY</span>
+          <span>STACK</span>
+          <span>DATE</span>
+          <span>ACTIONS</span>
+        </div>
+
+        <div id="project-list" class="index-rows" role="list">
           <noscript>
-            <article class="project-card">
-              <a href="./KIROKU/" class="card-media">
-                <img src="./KIROKU/images/homePage1.jpg" alt="Kiroku homepage preview">
-              </a>
-              <div class="card-body">
-                <h3 class="card-title"><a href="./KIROKU/">KIROKU</a></h3>
-                <p class="card-desc">A six-page catalog for Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder and AniList links.</p>
-                <div class="card-footer">
-                  <a href="./KIROKU/" class="link-brass">Open Site &#8599;</a>
-                </div>
+            <div class="index-row is-active" role="listitem">
+              <span class="col-num">01</span>
+              <a href="./KIROKU/" class="col-title">KIROKU</a>
+              <span class="col-cat">Catalog</span>
+              <span class="col-stack">HTML / CSS / JS</span>
+              <span class="col-date">Dec 2025</span>
+              <div class="col-actions">
+                <a href="./KIROKU/" class="row-link">OPEN &#8599;</a>
               </div>
-            </article>
+            </div>
           </noscript>
         </div>
 
         <p id="empty-state" class="empty-state" hidden>
-          No builds match your current filter. Try clearing the search box.
+          0 MATCHES. CLEAR FILTER OR PRESS ESC TO RESET.
         </p>
-      </div>
-    </section>
+      </section>
+    </main>
+  </div>
 
-    <!-- Archive Notes / Structure -->
-    <section id="notes" class="section notes-section" aria-labelledby="notes-heading">
-      <div class="container">
-        <div class="section-bar">
-          <h2 id="notes-heading" class="section-title">How This Repository Works</h2>
-          <span class="section-code">COLOPHON</span>
+  <!-- Slide-Over Live Viewport Inspector Drawer -->
+  <div id="inspector" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <div class="drawer-panel">
+      <div class="drawer-bar">
+        <div class="drawer-id">
+          <span class="drawer-badge">LIVE INSPECTOR</span>
+          <h2 id="drawer-title">KIROKU</h2>
         </div>
 
-        <div class="notes-grid">
-          <article class="note-block">
-            <span class="note-num">01</span>
-            <h3>One Folder Per Site</h3>
-            <p>Each project lives in its own top-level folder with its own <code>index.html</code>, stylesheets, scripts, and assets so nothing collides across builds.</p>
-          </article>
-
-          <article class="note-block">
-            <span class="note-num">02</span>
-            <h3>Direct GitHub Pages Hosting</h3>
-            <p>Everything here runs in the browser with no backend or bundler. Pushing to <code>main</code> publishes both this index and every subfolder automatically.</p>
-          </article>
-
-          <article class="note-block">
-            <span class="note-num">03</span>
-            <h3>Single Registry File</h3>
-            <p>When a new website folder is added, registering one object in <code>projects.js</code> updates the featured spotlight, counters, filters, and live preview modal.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="colophon">
-    <div class="container colophon-inner">
-      <p>Static Archive maintained by <a href="https://github.com/baymaxdev" target="_blank" rel="noopener noreferrer">baymaxdev</a>.</p>
-      <p class="colophon-palette">Midnight Monograph &middot; Press <code>/</code> to search</p>
-    </div>
-  </footer>
-
-  <!-- Live Preview Modal -->
-  <div id="preview-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
-    <div class="modal-backdrop" data-close-modal></div>
-    <div class="modal-shell">
-      <div class="modal-bar">
-        <div class="modal-info">
-          <span class="modal-tag">LIVE PREVIEW</span>
-          <h2 id="modal-title" class="modal-title">KIROKU</h2>
+        <div class="vp-switch" role="group" aria-label="Viewport size">
+          <button type="button" class="vp-btn" data-vp="desktop" aria-pressed="true">100%</button>
+          <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">768PX</button>
+          <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">390PX</button>
         </div>
 
-        <div class="viewport-controls" role="group" aria-label="Preview viewport width">
-          <button type="button" class="vp-btn" data-vp="desktop" aria-pressed="true">Desktop</button>
-          <button type="button" class="vp-btn" data-vp="tablet" aria-pressed="false">Tablet</button>
-          <button type="button" class="vp-btn" data-vp="mobile" aria-pressed="false">Mobile</button>
-        </div>
-
-        <div class="modal-actions">
-          <a id="modal-external" href="./KIROKU/" target="_blank" rel="noopener noreferrer" class="btn btn-brass btn-sm">
-            Open Tab &#8599;
+        <div class="drawer-controls">
+          <a id="drawer-external" href="./KIROKU/" target="_blank" rel="noopener noreferrer" class="btn-signal btn-compact">
+            OPEN TAB &#8599;
           </a>
-          <button type="button" class="modal-close" id="modal-close" aria-label="Close preview">
-            Esc &times;
+          <button type="button" class="btn-outline btn-compact" id="drawer-close">
+            CLOSE [ESC]
           </button>
         </div>
       </div>
 
-      <div class="modal-stage">
-        <div class="iframe-wrap" id="iframe-wrap" data-vp="desktop">
+      <div class="drawer-stage">
+        <div class="iframe-shell" id="iframe-shell" data-vp="desktop">
           <iframe id="preview-iframe" title="Live website preview" loading="lazy"></iframe>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Command Palette (Cmd+K / Ctrl+K) -->
+  <div id="cmd-palette" class="cmd-modal" role="dialog" aria-modal="true" aria-label="Command palette" hidden>
+    <div class="cmd-backdrop" data-close-cmd></div>
+    <div class="cmd-box">
+      <div class="cmd-input-row">
+        <span class="cmd-prefix" aria-hidden="true">&gt;</span>
+        <input type="text" id="cmd-input" placeholder="Jump to project or run action..." autocomplete="off">
+        <kbd>ESC</kbd>
+      </div>
+      <div id="cmd-results" class="cmd-results" role="listbox"></div>
     </div>
   </div>
 

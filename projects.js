@@ -2,8 +2,7 @@ const REPO_BASE = "https://github.com/baymaxdev/Static-Wesbites/tree/main/";
 const PAGES_BASE = "baymaxdev.github.io/Static-Wesbites/";
 
 /**
- * Register new static websites here as you add folders to this repository.
- * The first entry is automatically highlighted in the Featured Build section.
+ * Add new static websites here as you create folders in this repo.
  */
 const PROJECTS = [
   {
@@ -17,340 +16,205 @@ const PROJECTS = [
     image: "./KIROKU/images/homePage1.jpg",
     imageAlt: "Atmospheric night illustration from the Kiroku homepage",
     description:
-      "A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua. Includes an interactive finder, topic guide, and direct AniList search links.",
-    stack: ["HTML", "CSS", "JavaScript"]
+      "A six-page catalog bringing together Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder, topic guide, and direct AniList links.",
+    stack: ["HTML", "CSS", "JS"]
   }
 ];
 
-const featuredSlotEl = document.getElementById("featured-slot");
-const projectContainerEl = document.getElementById("project-container");
+// DOM refs
 const filterGroupEl = document.getElementById("filter-group");
+const projectListEl = document.getElementById("project-list");
 const searchInputEl = document.getElementById("search-input");
 const emptyStateEl = document.getElementById("empty-state");
 const directoryCountEl = document.getElementById("directory-count");
 const statCountEl = document.getElementById("stat-count");
 const statPagesEl = document.getElementById("stat-pages");
-const statUpdatedEl = document.getElementById("stat-updated");
-const heroPreviewBtn = document.getElementById("hero-preview-btn");
-const viewButtons = document.querySelectorAll(".view-btn");
+const railClockEl = document.getElementById("rail-clock");
 
-// Modal elements
-const modalEl = document.getElementById("preview-modal");
-const modalTitleEl = document.getElementById("modal-title");
-const modalExternalEl = document.getElementById("modal-external");
-const modalCloseBtn = document.getElementById("modal-close");
+// Stage refs
+const stageCodeEl = document.getElementById("stage-code");
+const stageUrlEl = document.getElementById("stage-url");
+const stageImageLinkEl = document.getElementById("stage-image-link");
+const stageImageEl = document.getElementById("stage-image");
+const stageKickerEl = document.getElementById("stage-kicker");
+const stageTitleEl = document.getElementById("stage-title");
+const stageDescEl = document.getElementById("stage-desc");
+const specDirEl = document.getElementById("spec-dir");
+const specPagesEl = document.getElementById("spec-pages");
+const specStackEl = document.getElementById("spec-stack");
+const stageOpenEl = document.getElementById("stage-open");
+const stageInspectBtn = document.getElementById("stage-inspect");
+const stageSourceEl = document.getElementById("stage-source");
+
+// Drawer refs
+const drawerEl = document.getElementById("inspector");
+const drawerTitleEl = document.getElementById("drawer-title");
+const drawerExternalEl = document.getElementById("drawer-external");
+const drawerCloseBtn = document.getElementById("drawer-close");
 const previewIframeEl = document.getElementById("preview-iframe");
-const iframeWrapEl = document.getElementById("iframe-wrap");
+const iframeShellEl = document.getElementById("iframe-shell");
 const vpButtons = document.querySelectorAll(".vp-btn");
+
+// Command palette refs
+const cmdTriggerBtn = document.getElementById("cmd-trigger");
+const cmdModalEl = document.getElementById("cmd-palette");
+const cmdInputEl = document.getElementById("cmd-input");
+const cmdResultsEl = document.getElementById("cmd-results");
 
 let activeCategory = "All";
 let searchQuery = "";
-let activeView = "cards";
+let selectedId = PROJECTS[0] ? PROJECTS[0].id : null;
 
-function padNum(num) {
-  return String(num).padStart(2, "0");
+function pad2(n) {
+  return String(n).padStart(2, "0");
 }
 
 function getSourceUrl(project) {
   return `${REPO_BASE}${encodeURIComponent(project.folder)}`;
 }
 
-function renderLedger() {
-  statCountEl.textContent = padNum(PROJECTS.length);
-  const totalPages = PROJECTS.reduce((sum, p) => sum + (p.pageCount || 1), 0);
-  statPagesEl.textContent = padNum(totalPages);
-  if (PROJECTS.length > 0) {
-    statUpdatedEl.textContent = PROJECTS[0].date;
-  }
+function updateClock() {
+  const now = new Date();
+  railClockEl.textContent = [
+    pad2(now.getHours()),
+    pad2(now.getMinutes()),
+    pad2(now.getSeconds())
+  ].join(":");
 }
 
-function openPreview(project) {
-  modalTitleEl.textContent = project.title;
-  modalExternalEl.href = project.path;
+function renderTelemetry() {
+  statCountEl.textContent = pad2(PROJECTS.length);
+  const totalPages = PROJECTS.reduce((acc, p) => acc + (p.pageCount || 1), 0);
+  statPagesEl.textContent = pad2(totalPages);
+}
+
+function selectStage(project, index) {
+  selectedId = project.id;
+  stageCodeEl.textContent = `${pad2(index + 1)} / ${project.category.toUpperCase()}`;
+  stageUrlEl.textContent = `${PAGES_BASE}${project.folder}/`;
+  stageImageLinkEl.href = project.path;
+  stageImageLinkEl.setAttribute("aria-label", `Open ${project.title}`);
+  stageImageEl.src = project.image;
+  stageImageEl.alt = project.imageAlt;
+  stageKickerEl.textContent = `SELECTED ENTRY · ${project.date.toUpperCase()}`;
+  stageTitleEl.textContent = project.title;
+  stageDescEl.textContent = project.description;
+  specDirEl.textContent = `/${project.folder}/`;
+  specPagesEl.textContent = `${pad2(project.pageCount)} HTML`;
+  specStackEl.textContent = project.stack.join(" / ");
+  stageOpenEl.href = project.path;
+  stageSourceEl.href = getSourceUrl(project);
+}
+
+function openInspector(project) {
+  drawerTitleEl.textContent = project.title;
+  drawerExternalEl.href = project.path;
   previewIframeEl.src = project.path;
-  modalEl.hidden = false;
+  drawerEl.hidden = false;
   document.body.style.overflow = "hidden";
-  modalCloseBtn.focus();
+  drawerCloseBtn.focus();
 }
 
-function closePreview() {
-  modalEl.hidden = true;
+function closeInspector() {
+  drawerEl.hidden = true;
   previewIframeEl.src = "about:blank";
   document.body.style.overflow = "";
 }
 
-function renderFeatured() {
-  if (PROJECTS.length === 0) return;
-  const project = PROJECTS[0];
-
-  featuredSlotEl.innerHTML = "";
-
-  const info = document.createElement("div");
-
-  const meta = document.createElement("div");
-  meta.className = "featured-meta";
-  meta.textContent = `${project.category} · ${project.date} · /${project.folder}/`;
-
-  const title = document.createElement("h3");
-  title.className = "featured-title";
-  title.textContent = project.title;
-
-  const desc = document.createElement("p");
-  desc.className = "featured-desc";
-  desc.textContent = project.description;
-
-  const specs = document.createElement("dl");
-  specs.className = "featured-specs";
-  specs.innerHTML = `
-    <div>
-      <dt>Pages</dt>
-      <dd>${project.pageCount} HTML views</dd>
-    </div>
-    <div>
-      <dt>Stack</dt>
-      <dd>${project.stack.join(", ")}</dd>
-    </div>
-    <div>
-      <dt>Directory</dt>
-      <dd>/${project.folder}/</dd>
-    </div>
-  `;
-
-  const actions = document.createElement("div");
-  actions.className = "featured-actions";
-
-  const launchLink = document.createElement("a");
-  launchLink.href = project.path;
-  launchLink.className = "btn btn-brass";
-  launchLink.innerHTML = 'Open Live Site <span aria-hidden="true">&#8599;</span>';
-
-  const previewBtn = document.createElement("button");
-  previewBtn.type = "button";
-  previewBtn.className = "btn btn-ghost";
-  previewBtn.textContent = "Live Preview";
-  previewBtn.addEventListener("click", () => openPreview(project));
-
-  const sourceLink = document.createElement("a");
-  sourceLink.href = getSourceUrl(project);
-  sourceLink.target = "_blank";
-  sourceLink.rel = "noopener noreferrer";
-  sourceLink.className = "text-action";
-  sourceLink.textContent = "View Source";
-
-  actions.append(launchLink, previewBtn, sourceLink);
-  info.append(meta, title, desc, specs, actions);
-
-  // Browser mockup frame showing real project image and real URL
-  const browser = document.createElement("div");
-  browser.className = "browser-frame";
-
-  const chrome = document.createElement("div");
-  chrome.className = "browser-chrome";
-  chrome.innerHTML = `
-    <div class="chrome-dots" aria-hidden="true"><span></span><span></span><span></span></div>
-    <div class="chrome-url">${PAGES_BASE}${project.folder}/</div>
-  `;
-
-  const viewport = document.createElement("a");
-  viewport.href = project.path;
-  viewport.className = "browser-viewport";
-  viewport.setAttribute("aria-label", `Open ${project.title}`);
-
-  const img = document.createElement("img");
-  img.src = project.image;
-  img.alt = project.imageAlt;
-
-  const overlay = document.createElement("div");
-  overlay.className = "viewport-overlay";
-  overlay.innerHTML = `<span class="viewport-chip">Open /${project.folder}/ &#8599;</span>`;
-
-  viewport.append(img, overlay);
-  browser.append(chrome, viewport);
-
-  featuredSlotEl.append(info, browser);
+function openCmdPalette() {
+  cmdModalEl.hidden = false;
+  cmdInputEl.value = "";
+  renderCmdResults("");
+  cmdInputEl.focus();
 }
 
-function getCategories() {
-  const unique = new Set(PROJECTS.map((p) => p.category));
-  return ["All", ...unique];
+function closeCmdPalette() {
+  cmdModalEl.hidden = true;
+}
+
+function renderCmdResults(query) {
+  const q = query.trim().toLowerCase();
+  cmdResultsEl.innerHTML = "";
+
+  const matches = PROJECTS.filter((p) => {
+    if (!q) return true;
+    return `${p.title} ${p.category} ${p.folder} ${p.stack.join(" ")}`
+      .toLowerCase()
+      .includes(q);
+  });
+
+  matches.forEach((project) => {
+    const openBtn = document.createElement("button");
+    openBtn.type = "button";
+    openBtn.className = "cmd-item";
+    openBtn.innerHTML = `
+      <span class="cmd-item-title">${project.title} — Open Live</span>
+      <span class="cmd-item-sub">/${project.folder}/ &#8599;</span>
+    `;
+    openBtn.addEventListener("click", () => {
+      window.location.href = project.path;
+    });
+
+    const inspectBtn = document.createElement("button");
+    inspectBtn.type = "button";
+    inspectBtn.className = "cmd-item";
+    inspectBtn.innerHTML = `
+      <span class="cmd-item-title">${project.title} — Inspect in Drawer</span>
+      <span class="cmd-item-sub">LIVE PREVIEW</span>
+    `;
+    inspectBtn.addEventListener("click", () => {
+      closeCmdPalette();
+      openInspector(project);
+    });
+
+    cmdResultsEl.append(openBtn, inspectBtn);
+  });
+
+  if (matches.length === 0) {
+    const empty = document.createElement("div");
+    empty.className = "cmd-item";
+    empty.innerHTML = `<span class="cmd-item-sub">No matching projects</span>`;
+    cmdResultsEl.appendChild(empty);
+  }
 }
 
 function renderFilters() {
-  const categories = getCategories();
-  filterGroupEl.innerHTML = "";
+  const counts = { All: PROJECTS.length };
+  PROJECTS.forEach((p) => {
+    counts[p.category] = (counts[p.category] || 0) + 1;
+  });
 
-  categories.forEach((category) => {
+  filterGroupEl.innerHTML = "";
+  Object.keys(counts).forEach((cat) => {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "filter-btn";
-    btn.textContent = category;
-    btn.setAttribute("aria-pressed", String(category === activeCategory));
-
+    btn.setAttribute("aria-pressed", String(cat === activeCategory));
+    btn.innerHTML = `<span>${cat}</span><span>${pad2(counts[cat])}</span>`;
     btn.addEventListener("click", () => {
-      activeCategory = category;
+      activeCategory = cat;
       renderFilters();
-      renderDirectory();
+      renderIndex();
     });
-
     filterGroupEl.appendChild(btn);
   });
 }
 
-function matchesFilter(project) {
-  const categoryOk =
-    activeCategory === "All" || project.category === activeCategory;
-  if (!categoryOk) return false;
+function matchesSearch(project) {
+  const catOk = activeCategory === "All" || project.category === activeCategory;
+  if (!catOk) return false;
   if (!searchQuery) return true;
-
-  const haystack = [
-    project.title,
-    project.category,
-    project.description,
-    project.folder,
-    project.stack.join(" ")
-  ]
+  return [project.title, project.category, project.description, project.stack.join(" ")]
     .join(" ")
-    .toLowerCase();
-
-  return haystack.includes(searchQuery);
+    .toLowerCase()
+    .includes(searchQuery);
 }
 
-function buildCard(project, index) {
-  const card = document.createElement("article");
-  card.className = "project-card";
-
-  const media = document.createElement("a");
-  media.href = project.path;
-  media.className = "card-media";
-  media.setAttribute("aria-label", `Open ${project.title}`);
-
-  const img = document.createElement("img");
-  img.src = project.image;
-  img.alt = project.imageAlt;
-  img.loading = "lazy";
-
-  const badge = document.createElement("span");
-  badge.className = "card-index";
-  badge.textContent = padNum(index + 1);
-
-  media.append(img, badge);
-
-  const body = document.createElement("div");
-  body.className = "card-body";
-
-  const meta = document.createElement("div");
-  meta.className = "card-meta";
-  meta.textContent = `${project.category} · ${project.pageCount} pages · ${project.date}`;
-
-  const title = document.createElement("h3");
-  title.className = "card-title";
-  const titleLink = document.createElement("a");
-  titleLink.href = project.path;
-  titleLink.textContent = project.title;
-  title.appendChild(titleLink);
-
-  const desc = document.createElement("p");
-  desc.className = "card-desc";
-  desc.textContent = project.description;
-
-  const stack = document.createElement("div");
-  stack.className = "card-stack";
-  stack.textContent = project.stack.join(" / ");
-
-  const footer = document.createElement("div");
-  footer.className = "card-footer";
-
-  const links = document.createElement("div");
-  links.className = "card-links";
-
-  const visit = document.createElement("a");
-  visit.href = project.path;
-  visit.className = "link-brass";
-  visit.innerHTML = 'Open Site <span aria-hidden="true">&#8599;</span>';
-
-  const previewBtn = document.createElement("button");
-  previewBtn.type = "button";
-  previewBtn.className = "link-subtle";
-  previewBtn.textContent = "Preview";
-  previewBtn.addEventListener("click", () => openPreview(project));
-
-  links.append(visit, previewBtn);
-
-  const source = document.createElement("a");
-  source.href = getSourceUrl(project);
-  source.target = "_blank";
-  source.rel = "noopener noreferrer";
-  source.className = "link-subtle";
-  source.textContent = "Source";
-
-  footer.append(links, source);
-  body.append(meta, title, desc, stack, footer);
-  card.append(media, body);
-
-  return card;
-}
-
-function buildListRow(project, index) {
-  const row = document.createElement("article");
-  row.className = "list-row";
-
-  const num = document.createElement("div");
-  num.className = "list-num";
-  num.textContent = padNum(index + 1);
-
-  const thumb = document.createElement("a");
-  thumb.href = project.path;
-  thumb.className = "list-thumb";
-  const img = document.createElement("img");
-  img.src = project.image;
-  img.alt = project.imageAlt;
-  img.loading = "lazy";
-  thumb.appendChild(img);
-
-  const copy = document.createElement("div");
-  copy.className = "list-copy";
-  const h3 = document.createElement("h3");
-  const titleLink = document.createElement("a");
-  titleLink.href = project.path;
-  titleLink.textContent = project.title;
-  h3.appendChild(titleLink);
-
-  const p = document.createElement("p");
-  p.textContent = project.description;
-  copy.append(h3, p);
-
-  const stack = document.createElement("div");
-  stack.className = "list-stack";
-  stack.textContent = project.stack.join(" / ");
-
-  const actions = document.createElement("div");
-  actions.className = "list-actions";
-
-  const previewBtn = document.createElement("button");
-  previewBtn.type = "button";
-  previewBtn.className = "link-subtle";
-  previewBtn.textContent = "Preview";
-  previewBtn.addEventListener("click", () => openPreview(project));
-
-  const visit = document.createElement("a");
-  visit.href = project.path;
-  visit.className = "link-brass";
-  visit.innerHTML = 'Open <span aria-hidden="true">&#8599;</span>';
-
-  actions.append(previewBtn, visit);
-  row.append(num, thumb, copy, stack, actions);
-  return row;
-}
-
-function renderDirectory() {
-  const filtered = PROJECTS.filter(matchesFilter);
-  projectContainerEl.innerHTML = "";
-  projectContainerEl.className =
-    activeView === "cards" ? "projects-cards" : "projects-list";
-  projectContainerEl.dataset.view = activeView;
-
+function renderIndex() {
+  const filtered = PROJECTS.filter(matchesSearch);
+  projectListEl.innerHTML = "";
   directoryCountEl.textContent =
-    filtered.length === 1 ? "1 ITEM" : `${filtered.length} ITEMS`;
+    filtered.length === 1 ? "01 ENTRY" : `${pad2(filtered.length)} ENTRIES`;
 
   if (filtered.length === 0) {
     emptyStateEl.hidden = false;
@@ -358,61 +222,114 @@ function renderDirectory() {
   }
 
   emptyStateEl.hidden = true;
-  filtered.forEach((project, i) => {
-    const el =
-      activeView === "cards" ? buildCard(project, i) : buildListRow(project, i);
-    projectContainerEl.appendChild(el);
+
+  filtered.forEach((project, idx) => {
+    const row = document.createElement("div");
+    row.className = `index-row${project.id === selectedId ? " is-active" : ""}`;
+    row.setAttribute("role", "listitem");
+    row.tabIndex = 0;
+
+    row.innerHTML = `
+      <span class="col-num">${pad2(idx + 1)}</span>
+      <span class="col-title">${project.title}</span>
+      <span class="col-cat">${project.category}</span>
+      <span class="col-stack">${project.stack.join(" / ")}</span>
+      <span class="col-date">${project.date}</span>
+    `;
+
+    const actions = document.createElement("div");
+    actions.className = "col-actions";
+
+    const inspectBtn = document.createElement("button");
+    inspectBtn.type = "button";
+    inspectBtn.className = "row-btn";
+    inspectBtn.textContent = "INSPECT";
+    inspectBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      openInspector(project);
+    });
+
+    const openLink = document.createElement("a");
+    openLink.href = project.path;
+    openLink.className = "row-link";
+    openLink.innerHTML = "OPEN &#8599;";
+    openLink.addEventListener("click", (e) => e.stopPropagation());
+
+    actions.append(inspectBtn, openLink);
+    row.appendChild(actions);
+
+    const activate = () => {
+      selectStage(project, idx);
+      projectListEl
+        .querySelectorAll(".index-row")
+        .forEach((r) => r.classList.remove("is-active"));
+      row.classList.add("is-active");
+    };
+
+    row.addEventListener("click", activate);
+    row.addEventListener("mouseenter", activate);
+    row.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        activate();
+      }
+    });
+
+    projectListEl.appendChild(row);
   });
 }
 
-// Event listeners
-searchInputEl.addEventListener("input", (event) => {
-  searchQuery = event.target.value.trim().toLowerCase();
-  renderDirectory();
+// Event bindings
+searchInputEl.addEventListener("input", (e) => {
+  searchQuery = e.target.value.trim().toLowerCase();
+  renderIndex();
 });
 
-viewButtons.forEach((btn) => {
-  btn.addEventListener("click", () => {
-    activeView = btn.dataset.view;
-    viewButtons.forEach((b) =>
-      b.setAttribute("aria-pressed", String(b === btn))
-    );
-    renderDirectory();
-  });
+stageInspectBtn.addEventListener("click", () => {
+  const current = PROJECTS.find((p) => p.id === selectedId) || PROJECTS[0];
+  if (current) openInspector(current);
 });
 
-if (heroPreviewBtn && PROJECTS.length > 0) {
-  heroPreviewBtn.addEventListener("click", () => openPreview(PROJECTS[0]));
-}
-
-modalCloseBtn.addEventListener("click", closePreview);
-modalEl.querySelectorAll("[data-close-modal]").forEach((el) => {
-  el.addEventListener("click", closePreview);
+drawerCloseBtn.addEventListener("click", closeInspector);
+drawerEl.querySelectorAll("[data-close-drawer]").forEach((el) => {
+  el.addEventListener("click", closeInspector);
 });
 
 vpButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    const vp = btn.dataset.vp;
-    iframeWrapEl.dataset.vp = vp;
+    iframeShellEl.dataset.vp = btn.dataset.vp;
     vpButtons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
   });
 });
 
-document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && !modalEl.hidden) {
-    closePreview();
-  } else if (
-    event.key === "/" &&
-    modalEl.hidden &&
-    document.activeElement.tagName !== "INPUT" &&
-    document.activeElement.tagName !== "TEXTAREA"
-  ) {
-    event.preventDefault();
-    searchInputEl.focus();
+cmdTriggerBtn.addEventListener("click", openCmdPalette);
+cmdModalEl.querySelectorAll("[data-close-cmd]").forEach((el) => {
+  el.addEventListener("click", closeCmdPalette);
+});
+cmdInputEl.addEventListener("input", (e) => renderCmdResults(e.target.value));
+
+document.addEventListener("keydown", (e) => {
+  if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    if (cmdModalEl.hidden) openCmdPalette();
+    else closeCmdPalette();
+  } else if (e.key === "Escape") {
+    if (!cmdModalEl.hidden) closeCmdPalette();
+    else if (!drawerEl.hidden) closeInspector();
+    else if (searchQuery) {
+      searchQuery = "";
+      searchInputEl.value = "";
+      renderIndex();
+    }
   }
 });
 
-renderLedger();
-renderFeatured();
+// Init
+updateClock();
+setInterval(updateClock, 1000);
+renderTelemetry();
 renderFilters();
-renderDirectory();
+if (PROJECTS.length > 0) {
+  selectStage(PROJECTS[0], 0);
+}
+renderIndex();
