@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Spotlight Shelf &amp; Details</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html" class="active">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 3 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Page Intro Banner with Peach Accent -->
+    <section class="page-banner peach-banner">
+      <div class="container">
+        <p class="peach-eyebrow">CURATED SHELF &middot; DEEP DIVE</p>
+        <h1>Spotlight Show Shelf</h1>
+        <p class="banner-subtitle">
+          A closer look at one flagship pick from each medium—Anime, Manga, Manhwa, and Manhua—chosen for standout storytelling and beginner appeal.
+        </p>
+
+        <nav class="jump-nav" aria-label="Jump to spotlight show">
+          <a href="#one-piece" class="jump-pill peach-pill">01. One Piece</a>
+          <a href="#sakamoto-days" class="jump-pill peach-pill">02. Sakamoto Days</a>
+          <a href="#stellar-swordmaster" class="jump-pill peach-pill">03. The Stellar Swordmaster</a>
+          <a href="#rebirth-master" class="jump-pill peach-pill">04. Rebirth of the Ultimate Master</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- Spotlight Shelf Container -->
+    <section class="section spotlight-section">
+      <div class="container spotlight-stack">
+
+        <!-- SPOTLIGHT 1: ANIME -->
+        <article class="spotlight-card" id="one-piece">
+          <div class="spotlight-poster">
+            <img src="images/homePage2.jpg" alt="One Piece cover poster">
+          </div>
+
+          <div class="spotlight-content">
+            <div class="spotlight-top">
+              <span class="spotlight-num">01 / ANIME SPOTLIGHT</span>
+              <span class="badge badge-anime">Anime</span>
+            </div>
+
+            <h2>One Piece</h2>
+            <p class="spotlight-meta">Action &middot; Adventure &middot; Fantasy &middot; Studio: Toei Animation</p>
+
+            <p class="spotlight-summary">
+              Monkey D. Luffy sets out across the vast Grand Line with his loyal crew of Straw Hat Pirates in search of the legendary treasure known as the One Piece, aiming to become the next Pirate King.
+            </p>
+
+            <div class="peach-callout">
+              <h3>Why It Belongs on the Shelf</h3>
+              <ul class="spotlight-list">
+                <li>Rich long-form world-building filled with memorable islands and mysteries.</li>
+                <li>Strong themes of friendship, freedom, and chasing impossible dreams.</li>
+                <li>Iconic soundtrack, emotional character backstories, and creative powers.</li>
+              </ul>
+            </div>
+
+            <div class="spotlight-actions">
+              <a href="https://anilist.co/search/anime?search=One%20Piece" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open on AniList</a>
+              <a href="explore.html#anime-shelf" class="btn btn-secondary">More Anime</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SPOTLIGHT 2: MANGA -->
+        <article class="spotlight-card" id="sakamoto-days">
+          <div class="spotlight-poster">
+            <img src="images/homePage5.jpg" alt="Sakamoto Days cover poster">
+          </div>
+
+          <div class="spotlight-content">
+            <div class="spotlight-top">
+              <span class="spotlight-num">02 / MANGA SPOTLIGHT</span>
+              <span class="badge badge-manga">Manga</span>
+            </div>
+
+            <h2>Sakamoto Days</h2>
+            <p class="spotlight-meta">Action &middot; Comedy &middot; Slice of Life &middot; Creator: Yuto Suzuki</p>
+
+            <p class="spotlight-summary">
+              Taro Sakamoto was once the most feared hitman in the underworld—until he fell in love, retired, gained weight, and opened a quiet neighborhood convenience store. When old rivals come knocking, he defends his peaceful family life without breaking his no-kill promise.
+            </p>
+
+            <div class="peach-callout">
+              <h3>Why It Belongs on the Shelf</h3>
+              <ul class="spotlight-list">
+                <li>Fast, cinematic fight choreography that feels effortless to follow on the page.</li>
+                <li>Great balance of wholesome family comedy and sharp action set pieces.</li>
+                <li>Easy for new manga readers to jump into from Chapter 1.</li>
+              </ul>
+            </div>
+
+            <div class="spotlight-actions">
+              <a href="https://anilist.co/search/manga?search=Sakamoto%20Days" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open on AniList</a>
+              <a href="explore.html#manga-shelf" class="btn btn-secondary">More Manga</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SPOTLIGHT 3: MANHWA -->
+        <article class="spotlight-card" id="stellar-swordmaster">
+          <div class="spotlight-poster">
+            <img src="images/homePage6.jpg" alt="The Stellar Swordmaster cover poster">
+          </div>
+
+          <div class="spotlight-content">
+            <div class="spotlight-top">
+              <span class="spotlight-num">03 / MANHWA SPOTLIGHT</span>
+              <span class="badge badge-manhwa">Manhwa</span>
+            </div>
+
+            <h2>The Stellar Swordmaster</h2>
+            <p class="spotlight-meta">Action &middot; Fantasy &middot; Knighthood &middot; Also titled Star-Embracing Swordmaster</p>
+
+            <p class="spotlight-summary">
+              Growing up in the harsh slums of a medieval city, young Vlad hears a mysterious voice after lightning strikes a fallen knight's blade. Determined to rise above his past, he walks the demanding path toward becoming a true knight.
+            </p>
+
+            <div class="peach-callout">
+              <h3>Why It Belongs on the Shelf</h3>
+              <ul class="spotlight-list">
+                <li>Detailed full-color webtoon art that shines in vertical scroll format.</li>
+                <li>Focuses on earned skill, chivalry, and grit rather than instant shortcuts.</li>
+                <li>Strong atmospheric medieval tone with steady character growth.</li>
+              </ul>
+            </div>
+
+            <div class="spotlight-actions">
+              <a href="https://anilist.co/search/manga?search=The%20Stellar%20Swordmaster" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open on AniList</a>
+              <a href="explore.html#manhwa-shelf" class="btn btn-secondary">More Manhwa</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- SPOTLIGHT 4: MANHUA -->
+        <article class="spotlight-card" id="rebirth-master">
+          <div class="spotlight-poster">
+            <img src="images/explore19.jpg" alt="Rebirth of the Ultimate Master cover poster">
+          </div>
+
+          <div class="spotlight-content">
+            <div class="spotlight-top">
+              <span class="spotlight-num">04 / MANHUA SPOTLIGHT</span>
+              <span class="badge badge-manhua">Manhua</span>
+            </div>
+
+            <h2>Rebirth of the Ultimate Master</h2>
+            <p class="spotlight-meta">Action &middot; Fantasy &middot; Martial Arts &amp; Rebirth</p>
+
+            <p class="spotlight-summary">
+              Betrayed at the pinnacle of martial power, an unmatched grandmaster unexpectedly awakens back in his younger body. Armed with centuries of combat wisdom, he sets out to rebuild his strength, protect those who stood by him, and settle old scores.
+            </p>
+
+            <div class="peach-callout">
+              <h3>Why It Belongs on the Shelf</h3>
+              <ul class="spotlight-list">
+                <li>Classic high-energy cultivation and martial progression tropes.</li>
+                <li>Fast-paced chapters filled with clever turnarounds and dramatic reveals.</li>
+                <li>Great introduction to popular Chinese rebirth manhua storytelling.</li>
+              </ul>
+            </div>
+
+            <div class="spotlight-actions">
+              <a href="https://anilist.co/search/manga?search=Rebirth%20of%20the%20Ultimate%20Master" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open on AniList</a>
+              <a href="explore.html#manhua-shelf" class="btn btn-secondary">More Manhua</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- Bottom Shelf Navigation Strip -->
+    <section class="section peach-cta-strip">
+      <div class="container cta-strip-inner">
+        <div>
+          <h2>Not Sure Which One Fits Your Mood?</h2>
+          <p>Use Kiroku's interactive Finder to get a tailored pick in seconds.</p>
+        </div>
+        <a href="interactive.html" class="btn btn-primary">Open Finder &rarr;</a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

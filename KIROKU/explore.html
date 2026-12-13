@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Explore Catalog</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html" class="active">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 2 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Page Intro & Quick Jump Links -->
+    <section class="page-banner">
+      <div class="container">
+        <p class="hero-eyebrow">CURATED ARCHIVE &middot; 26 TITLES</p>
+        <h1>Explore the Catalog</h1>
+        <p class="banner-subtitle">
+          Browse popular Anime, Manga, Manhwa, and Manhua organized by medium. Click any title to view full details, ratings, and chapters on AniList.
+        </p>
+
+        <nav class="jump-nav" aria-label="Jump to medium shelf">
+          <a href="#anime-shelf" class="jump-pill">Anime (7)</a>
+          <a href="#manga-shelf" class="jump-pill">Manga (4)</a>
+          <a href="#manhwa-shelf" class="jump-pill">Manhwa (11)</a>
+          <a href="#manhua-shelf" class="jump-pill">Manhua (4)</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- === SHELF 1: ANIME (7) === -->
+    <section class="section catalog-section" id="anime-shelf">
+      <div class="container">
+        <div class="shelf-title-bar">
+          <h2>Anime</h2>
+          <span class="badge badge-anime">7 Titles</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage2.jpg" alt="One Piece cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>One Piece</h3>
+              <p class="card-genres">Action &middot; Adventure &middot; Fantasy</p>
+              <p class="card-desc">A young pirate sets sail across uncharted seas to claim the legendary treasure.</p>
+              <a href="https://anilist.co/search/anime?search=One%20Piece" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage3.png" alt="Solo Leveling cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Solo Leveling</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">The world's weakest hunter gains a mysterious system that lets him level up alone.</p>
+              <a href="https://anilist.co/search/anime?search=Solo%20Leveling" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore1.png" alt="Black Clover cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Black Clover</h3>
+              <p class="card-genres">Action &middot; Fantasy &middot; Comedy</p>
+              <p class="card-desc">Born without magic in a magical world, Asta trains relentlessly to become Wizard King.</p>
+              <a href="https://anilist.co/search/anime?search=Black%20Clover" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore2.png" alt="Bleach cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Bleach</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">Ichigo Kurosaki inherits the powers of a Soul Reaper to protect the living and the dead.</p>
+              <a href="https://anilist.co/search/anime?search=Bleach" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore3.jpg" alt="Frieren: Beyond Journey's End cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Frieren: Beyond Journey's End</h3>
+              <p class="card-genres">Fantasy &middot; Slice of Life</p>
+              <p class="card-desc">An immortal elf mage travels to understand human life after her party's victory ends.</p>
+              <a href="https://anilist.co/search/anime?search=Frieren" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore4.jpg" alt="Steins;Gate cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Steins;Gate</h3>
+              <p class="card-genres">Sci-Fi &middot; Mystery</p>
+              <p class="card-desc">An eccentric inventor accidentally discovers how to send messages back in time.</p>
+              <a href="https://anilist.co/search/anime?search=Steins%3BGate" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore5.jpg" alt="Horimiya cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Horimiya</h3>
+              <p class="card-genres">Romance &middot; Slice of Life</p>
+              <p class="card-desc">Two classmates discover each other's hidden sides outside of high school.</p>
+              <a href="https://anilist.co/search/anime?search=Horimiya" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- === SHELF 2: MANGA (4) === -->
+    <section class="section catalog-section catalog-section-alt" id="manga-shelf">
+      <div class="container">
+        <div class="shelf-title-bar">
+          <h2>Manga</h2>
+          <span class="badge badge-manga">4 Titles</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage4.png" alt="Vagabond cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Vagabond</h3>
+              <p class="card-genres">Action &middot; Historical</p>
+              <p class="card-desc">A philosophical journey following swordsman Miyamoto Musashi's pursuit of mastery.</p>
+              <a href="https://anilist.co/search/manga?search=Vagabond" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage5.jpg" alt="Sakamoto Days cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Sakamoto Days</h3>
+              <p class="card-genres">Action &middot; Comedy</p>
+              <p class="card-desc">A retired legendary hitman runs a quiet convenience store while dodging assassins.</p>
+              <a href="https://anilist.co/search/manga?search=Sakamoto%20Days" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore6.jpg" alt="Berserk cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Berserk</h3>
+              <p class="card-genres">Action &middot; Dark Fantasy</p>
+              <p class="card-desc">Guts, a lone mercenary branded for sacrifice, battles fate in a dark medieval world.</p>
+              <a href="https://anilist.co/search/manga?search=Berserk" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore7.png" alt="Chainsaw Man cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Chainsaw Man</h3>
+              <p class="card-genres">Action &middot; Supernatural</p>
+              <p class="card-desc">A debt-ridden teen merges with his devil pet to hunt monsters for survival.</p>
+              <a href="https://anilist.co/search/manga?search=Chainsaw%20Man" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- === SHELF 3: MANHWA (11) === -->
+    <section class="section catalog-section" id="manhwa-shelf">
+      <div class="container">
+        <div class="shelf-title-bar">
+          <h2>Manhwa</h2>
+          <span class="badge badge-manhwa">11 Titles</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage6.jpg" alt="The Stellar Swordmaster cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>The Stellar Swordmaster</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">A slum boy guided by a mysterious voice rises toward knighthood and honor.</p>
+              <a href="https://anilist.co/search/manga?search=The%20Stellar%20Swordmaster" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore8.jpg" alt="Infinite Mage cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Infinite Mage</h3>
+              <p class="card-genres">Fantasy &middot; Action</p>
+              <p class="card-desc">An abandoned orphan obsessed with learning uncovers the boundless logic of magic.</p>
+              <a href="https://anilist.co/search/manga?search=Infinite%20Mage" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore9.jpg" alt="The Demon King Overrun by Heroes cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>The Demon King Overrun by Heroes</h3>
+              <p class="card-genres">Action &middot; Comedy &middot; Fantasy</p>
+              <p class="card-desc">A weary Demon King tries to retire peacefully, only to deal with relentless heroes.</p>
+              <a href="https://anilist.co/search/manga?search=The%20Demon%20King%20Overrun%20by%20Heroes" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore10.jpg" alt="Omniscient Reader's Viewpoint cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Omniscient Reader's Viewpoint</h3>
+              <p class="card-genres">Action &middot; Mystery</p>
+              <p class="card-desc">The sole reader of an obscure web novel must survive when its apocalypse becomes real.</p>
+              <a href="https://anilist.co/search/manga?search=Omniscient%20Reader" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore11.jpg" alt="The Beginning After the End cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>The Beginning After the End</h3>
+              <p class="card-genres">Fantasy &middot; Action</p>
+              <p class="card-desc">A former king reincarnates into a world of magic seeking a second chance at life.</p>
+              <a href="https://anilist.co/search/manga?search=The%20Beginning%20After%20the%20End" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore12.jpg" alt="Tower of God cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Tower of God</h3>
+              <p class="card-genres">Fantasy &middot; Mystery</p>
+              <p class="card-desc">Bam enters a treacherous tower where every floor tests his resolve to find his friend.</p>
+              <a href="https://anilist.co/search/manga?search=Tower%20of%20God" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore13.jpg" alt="Nano Machine cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Nano Machine</h3>
+              <p class="card-genres">Action &middot; Sci-Fi</p>
+              <p class="card-desc">A martial arts outcast receives futuristic nanomachines from a descendant.</p>
+              <a href="https://anilist.co/search/manga?search=Nano%20Machine" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore14.jpg" alt="Return of the Mount Hua Sect cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Return of the Mount Hua Sect</h3>
+              <p class="card-genres">Action &middot; Comedy</p>
+              <p class="card-desc">A legendary swordsman wakes up a century later to rebuild his fallen sect.</p>
+              <a href="https://anilist.co/search/manga?search=Return%20of%20the%20Mount%20Hua%20Sect" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore15.jpg" alt="Legend of the Northern Blade cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Legend of the Northern Blade</h3>
+              <p class="card-genres">Action &middot; Martial Arts</p>
+              <p class="card-desc">The last heir of a disgraced sect trains in secret to uncover a martial conspiracy.</p>
+              <a href="https://anilist.co/search/manga?search=Legend%20of%20the%20Northern%20Blade" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore16.jpg" alt="Eleceed cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Eleceed</h3>
+              <p class="card-genres">Action &middot; Comedy &middot; Slice of Life</p>
+              <p class="card-desc">A kind-hearted teen with super-speed teams up with a powerful secret agent trapped in a cat.</p>
+              <a href="https://anilist.co/search/manga?search=Eleceed" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore17.jpg" alt="Pick Me Up cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>Pick Me Up</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">A top mobile game strategist is pulled inside the unforgiving game as a 1-star hero.</p>
+              <a href="https://anilist.co/search/manga?search=Pick%20Me%20Up" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- === SHELF 4: MANHUA (4) === -->
+    <section class="section catalog-section catalog-section-alt" id="manhua-shelf">
+      <div class="container">
+        <div class="shelf-title-bar">
+          <h2>Manhua</h2>
+          <span class="badge badge-manhua">4 Titles</span>
+        </div>
+
+        <div class="catalog-grid">
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage7.jpg" alt="Magic Emperor cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhua">Manhua</span>
+              <h3>Magic Emperor</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">A betrayed demonic emperor reincarnates as a lowly steward plotting his comeback.</p>
+              <a href="https://anilist.co/search/manga?search=Magic%20Emperor" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore18.jpg" alt="Strength Through Adversity cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhua">Manhua</span>
+              <h3>Strength Through Adversity</h3>
+              <p class="card-genres">Action &middot; Comedy</p>
+              <p class="card-desc">A fallen martial legend returns in a teenager's body to reclaim his peak power.</p>
+              <a href="https://anilist.co/search/manga?search=Strength%20Through%20Adversity" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore19.jpg" alt="Rebirth of the Ultimate Master cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhua">Manhua</span>
+              <h3>Rebirth of the Ultimate Master</h3>
+              <p class="card-genres">Action &middot; Fantasy</p>
+              <p class="card-desc">After a fatal betrayal, a grandmaster awakens in his youth with all past knowledge.</p>
+              <a href="https://anilist.co/search/manga?search=Rebirth%20of%20the%20Ultimate%20Master" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+
+          <article class="catalog-card">
+            <div class="poster-img-wrap">
+              <img src="images/explore20.jpg" alt="Tales of Demons and Gods cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhua">Manhua</span>
+              <h3>Tales of Demons and Gods</h3>
+              <p class="card-genres">Fantasy &middot; Romance</p>
+              <p class="card-desc">Returning to his teenage years, Nie Li uses future wisdom to save his city and loved ones.</p>
+              <a href="https://anilist.co/search/manga?search=Tales%20of%20Demons%20and%20Gods" target="_blank" rel="noopener noreferrer" class="card-link">View on AniList &rarr;</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

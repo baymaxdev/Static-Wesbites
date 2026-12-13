@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#141414"/>
+  <text
+    x="512"
+    y="500"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="'Noto Sans CJK JP', sans-serif"
+    font-weight="700"
+    font-size="285"
+    letter-spacing="18">記録</text>
+  <text
+    x="518"
+    y="632"
+    text-anchor="middle"
+    fill="#ffffff"
+    font-family="'Noto Sans CJK JP', sans-serif"
+    font-weight="700"
+    font-size="108"
+    letter-spacing="26">KIROKU</text>
+  <rect x="374" y="688" width="22" height="22" fill="#efb1b8"/>
+  <rect x="414" y="688" width="236" height="22" fill="#efb1b8"/>
+</svg>

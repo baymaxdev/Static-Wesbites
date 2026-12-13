@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Beginner's Guide</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html" class="active">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 6 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Page Intro Banner -->
+    <section class="page-banner peach-banner">
+      <div class="container">
+        <p class="peach-eyebrow">NEWCOMER HANDBOOK &middot; RESOURCES</p>
+        <h1>Beginner's Guide &amp; FAQ</h1>
+        <p class="banner-subtitle">
+          New to Anime, Manga, Manhwa, or Manhua? Here is everything you need to get started safely—official platforms, key terms, starter tips, and common questions.
+        </p>
+
+        <nav class="jump-nav" aria-label="Jump to guide section">
+          <a href="#platforms" class="jump-pill peach-pill">Legal Platforms</a>
+          <a href="#glossary" class="jump-pill peach-pill">Glossary</a>
+          <a href="#tips" class="jump-pill peach-pill">Starter Tips</a>
+          <a href="#faq" class="jump-pill peach-pill">Beginner FAQs</a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- SECTION 1: LEGAL PLATFORMS TABLE -->
+    <section class="section" id="platforms">
+      <div class="container">
+        <div class="section-header">
+          <span class="spotlight-num">01 / WHERE TO WATCH &amp; READ</span>
+          <h2>Official &amp; Legal Platforms</h2>
+          <p>Support creators and stay safe from sketchy pop-ups by using official, reputable platforms and tracking databases.</p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="platforms-table">
+            <thead>
+              <tr>
+                <th>Platform</th>
+                <th>Mediums Covered</th>
+                <th>Access &amp; Pricing</th>
+                <th>Link</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>AniList</strong></td>
+                <td>Anime, Manga, Manhwa, Manhua</td>
+                <td>Free community database &amp; tracker</td>
+                <td><a href="https://anilist.co" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>MyAnimeList (MAL)</strong></td>
+                <td>Anime, Manga, Manhwa, Manhua</td>
+                <td>Free catalog, reviews &amp; rankings</td>
+                <td><a href="https://myanimelist.net" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Crunchyroll</strong></td>
+                <td>Anime</td>
+                <td>Free with ads (selected) / Subscription</td>
+                <td><a href="https://www.crunchyroll.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>MANGA Plus</strong></td>
+                <td>Manga</td>
+                <td>Free official simulpub chapters</td>
+                <td><a href="https://mangaplus.shueisha.co.jp" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>VIZ / Shonen Jump</strong></td>
+                <td>Manga</td>
+                <td>Latest chapters free / Low monthly vault</td>
+                <td><a href="https://www.viz.com/shonenjump" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>WEBTOON</strong></td>
+                <td>Manhwa &amp; Webcomics</td>
+                <td>Free weekly episodes / Fast Pass coins</td>
+                <td><a href="https://www.webtoons.com" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+              <tr>
+                <td><strong>Tapas</strong></td>
+                <td>Manhwa &amp; Manhua</td>
+                <td>Wait-for-Free chapters / Ink coins</td>
+                <td><a href="https://tapas.io" target="_blank" rel="noopener noreferrer" class="card-link">Visit &rarr;</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: GLOSSARY -->
+    <section class="section guide-section-alt" id="glossary">
+      <div class="container">
+        <div class="section-header">
+          <span class="spotlight-num">02 / KEY VOCABULARY</span>
+          <h2>Beginner's Glossary</h2>
+          <p>Common Japanese, Korean, and Chinese story terms you will see across AniList and Kiroku.</p>
+        </div>
+
+        <dl class="glossary-grid">
+          <div class="glossary-item">
+            <dt>Shonen</dt>
+            <dd>Stories aimed primarily at young teen audiences, often featuring action, teamwork, and personal growth (e.g., <em>One Piece</em>, <em>Black Clover</em>).</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Seinen</dt>
+            <dd>Manga or anime written for older teens and adults, often exploring darker, philosophical, or realistic themes (e.g., <em>Vagabond</em>, <em>Berserk</em>).</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Shojo &amp; Josei</dt>
+            <dd>Demographics focused on female readers—Shojo for teens and Josei for adults—often emphasizing emotion, romance, and character drama.</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Isekai</dt>
+            <dd>A popular fantasy subgenre where a character is transported to, or reborn in, another world (e.g., <em>The Beginning After the End</em>).</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Webtoon</dt>
+            <dd>A digital comic designed specifically to be read vertically by scrolling down on a phone or computer screen—most modern Manhwa use this layout.</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Cultivation / Martial Arts</dt>
+            <dd>A staple theme in Manhua and Manhwa where fighters train inner energy ("Qi" or "Aura") to surpass mortal limits.</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>Simulcast / Simulpub</dt>
+            <dd>Episodes or chapters released officially in English on the same day or week they air or publish in Asia.</dd>
+          </div>
+
+          <div class="glossary-item">
+            <dt>OVA</dt>
+            <dd>Original Video Animation—bonus anime episodes released outside regular TV broadcast seasons.</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SECTION 3: STARTER TIPS -->
+    <section class="section" id="tips">
+      <div class="container">
+        <div class="section-header">
+          <span class="spotlight-num">03 / GETTING STARTED</span>
+          <h2>5 Tips for New Fans</h2>
+          <p>Simple habits that make exploring Anime, Manga, Manhwa, and Manhua much more enjoyable.</p>
+        </div>
+
+        <ol class="tips-grid">
+          <li class="tip-card">
+            <span class="tip-num">01</span>
+            <h3>Try Short Series First</h3>
+            <p>Long epics like <em>One Piece</em> are iconic, but starting with a 12-to-24 episode anime like <em>Solo Leveling</em> or <em>Horimiya</em> lets you finish a story quickly.</p>
+          </li>
+
+          <li class="tip-card">
+            <span class="tip-num">02</span>
+            <h3>Learn the Reading Direction</h3>
+            <p>Japanese <strong>Manga</strong> reads <em>right-to-left</em>, while Korean <strong>Manhwa</strong> and Chinese <strong>Manhua</strong> usually read <em>top-to-bottom</em> (or left-to-right).</p>
+          </li>
+
+          <li class="tip-card">
+            <span class="tip-num">03</span>
+            <h3>Check Tags &amp; Content Warnings</h3>
+            <p>Before diving into a dark fantasy like <em>Berserk</em> or <em>Chainsaw Man</em>, check its AniList age rating and genre tags so there are no surprises.</p>
+          </li>
+
+          <li class="tip-card">
+            <span class="tip-num">04</span>
+            <h3>Skip Filler Episodes If Needed</h3>
+            <p>Classic long-running anime sometimes include non-story "filler" episodes—using an episode guide helps keep pacing crisp.</p>
+          </li>
+
+          <li class="tip-card">
+            <span class="tip-num">05</span>
+            <h3>Sample Different Mediums</h3>
+            <p>If an anime moves too slowly for you, try its original manga—or try full-color manhwa like <em>Eleceed</em> and <em>Omniscient Reader</em> for fast visual pacing.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SECTION 4: 6 BEGINNER FAQS (NATIVE HTML5 ACCORDION) -->
+    <section class="section guide-section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <span class="spotlight-num">04 / QUESTIONS &amp; ANSWERS</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Click any question below to reveal the answer.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>1. What is the difference between Manga, Manhwa, and Manhua?</summary>
+            <p><strong>Manga</strong> comes from Japan (usually black-and-white and read right-to-left), <strong>Manhwa</strong> comes from South Korea (usually full-color vertical webtoons), and <strong>Manhua</strong> comes from China (often full-color martial arts or cultivation stories).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>2. How do I read Manga panels in the right order?</summary>
+            <p>Start at the <strong>top-right corner</strong> of the page, read panels moving from right to left, then drop down to the next row and repeat from right to left. Speech bubbles inside each panel also read right-to-left.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>3. Should I watch the Anime or read the Manga/Manhwa first?</summary>
+            <p>Both are great! Watching the anime gives you music, voice acting, and animation, while reading the original manga or manhwa usually offers faster pacing and more detailed inner thoughts.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>4. Why do some titles on Kiroku have slightly different names online?</summary>
+            <p>Korean and Chinese titles often get both a literal fan translation and a different official English release title (for example, <em>The Stellar Swordmaster</em> is also known as <em>Star-Embracing Swordmaster</em>).</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>5. Can I read or watch Anime, Manga, and Manhwa legally for free?</summary>
+            <p>Yes! Platforms like <strong>MANGA Plus</strong>, <strong>WEBTOON</strong>, and selected sections of <strong>Crunchyroll</strong> and <strong>VIZ</strong> offer free, official, creator-supported chapters and episodes.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary>6. Does Kiroku host episodes or chapters directly?</summary>
+            <p>No. Kiroku is a non-commercial static discovery catalog that helps you explore and match titles, then redirects you to AniList so you can check official ratings, summaries, and legal links.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLOSING CTA STRIP -->
+    <section class="section peach-cta-strip">
+      <div class="container cta-strip-inner">
+        <div>
+          <h2>Ready to Explore Kiroku?</h2>
+          <p>Browse all 26 curated titles across four mediums or let the Finder pick your next read.</p>
+        </div>
+        <div class="spotlight-actions">
+          <a href="explore.html" class="btn btn-primary">Explore Catalog</a>
+          <a href="interactive.html" class="btn btn-secondary">Try the Finder</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

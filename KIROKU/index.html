@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Home</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR (BASEPLATE) ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 1 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- First Screen: Uncluttered Introduction -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <p class="hero-eyebrow">ANIME &middot; MANGA &middot; MANHWA &middot; MANHUA</p>
+          <h1 class="hero-title">KIROKU</h1>
+          <p class="hero-tagline">One quiet archive for every story worth reading and watching.</p>
+          <p class="hero-description">
+            Tired of jumping across separate apps to discover Japanese anime and manga, Korean manhwa, and Chinese manhua? Kiroku brings curated hits from all four mediums together on one calm shelf—linking you directly to AniList.
+          </p>
+          <div class="hero-actions">
+            <a href="explore.html" class="btn btn-primary">Explore Catalog</a>
+            <a href="interactive.html" class="btn btn-secondary">Try the Finder</a>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <img src="images/homePage1.jpg" alt="Atmospheric night illustration representing Kiroku stories">
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Section 1: Four Mediums Overview -->
+    <section class="section mediums-strip">
+      <div class="container">
+        <div class="section-header">
+          <h2>Four Mediums, One Shelf</h2>
+          <p>Explore stories across borders without juggling multiple databases.</p>
+        </div>
+
+        <div class="medium-grid">
+          <article class="medium-box">
+            <span class="badge badge-anime">Anime</span>
+            <h3>Japanese Animation</h3>
+            <p>Seasonal series and films known for rich music, direction, and world-building.</p>
+          </article>
+
+          <article class="medium-box">
+            <span class="badge badge-manga">Manga</span>
+            <h3>Japanese Comics</h3>
+            <p>Black-and-white right-to-left print storytelling from weekly and monthly magazines.</p>
+          </article>
+
+          <article class="medium-box">
+            <span class="badge badge-manhwa">Manhwa</span>
+            <h3>Korean Webtoons</h3>
+            <p>Full-color vertical-scroll chapters built for fast, modern reading on any screen.</p>
+          </article>
+
+          <article class="medium-box">
+            <span class="badge badge-manhua">Manhua</span>
+            <h3>Chinese Comics</h3>
+            <p>Vibrant cultivation epics, historical dramas, and fantasy action series.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scroll Section 2: Featured Poster Shelf (6 Titles) -->
+    <section class="section featured-section">
+      <div class="container">
+        <div class="section-header section-header-row">
+          <div>
+            <h2>Featured on the Shelf</h2>
+            <p>A quick look at six fan-favorite titles across our catalog. Click any title to view it on AniList.</p>
+          </div>
+          <a href="explore.html" class="text-link">View Full Catalog &rarr;</a>
+        </div>
+
+        <div class="shelf-grid">
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage2.jpg" alt="One Piece cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>One Piece</h3>
+              <p>Adventure &middot; Fantasy</p>
+              <a href="https://anilist.co/search/anime?search=One%20Piece" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage3.png" alt="Solo Leveling cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-anime">Anime</span>
+              <h3>Solo Leveling</h3>
+              <p>Action &middot; Fantasy</p>
+              <a href="https://anilist.co/search/anime?search=Solo%20Leveling" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage4.png" alt="Vagabond cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Vagabond</h3>
+              <p>Action &middot; Historical</p>
+              <a href="https://anilist.co/search/manga?search=Vagabond" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage5.jpg" alt="Sakamoto Days cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manga">Manga</span>
+              <h3>Sakamoto Days</h3>
+              <p>Action &middot; Comedy</p>
+              <a href="https://anilist.co/search/manga?search=Sakamoto%20Days" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage6.jpg" alt="The Stellar Swordmaster cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhwa">Manhwa</span>
+              <h3>The Stellar Swordmaster</h3>
+              <p>Action &middot; Fantasy</p>
+              <a href="https://anilist.co/search/manga?search=The%20Stellar%20Swordmaster" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+
+          <article class="poster-card">
+            <div class="poster-img-wrap">
+              <img src="images/homePage7.jpg" alt="Magic Emperor cover poster">
+            </div>
+            <div class="poster-body">
+              <span class="badge badge-manhua">Manhua</span>
+              <h3>Magic Emperor</h3>
+              <p>Action &middot; Martial Arts</p>
+              <a href="https://anilist.co/search/manga?search=Magic%20Emperor" target="_blank" rel="noopener noreferrer" class="card-link">Open on AniList</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER (BASEPLATE) ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

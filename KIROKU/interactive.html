@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Title Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html" class="active">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 4 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Page Intro Banner -->
+    <section class="page-banner peach-banner">
+      <div class="container">
+        <p class="peach-eyebrow">INTERACTIVE TOOL &middot; MATCHMAKER</p>
+        <h1>Title Finder</h1>
+        <p class="banner-subtitle">
+          Not sure what to watch or read next? Pick your preferred medium, genre, and tone—and Kiroku will match you with titles from our 26-item shelf.
+        </p>
+      </div>
+    </section>
+
+    <!-- Recommendation Finder -->
+    <section class="section">
+      <div class="container">
+        <div class="finder-layout">
+
+          <!-- Left Panel: Finder Form -->
+          <form id="finder-form" class="finder-panel">
+            <div class="panel-header">
+              <span class="spotlight-num">KIROKU MATCHMAKER</span>
+              <h2>Find Your Next Story</h2>
+            </div>
+
+            <!-- Question 1: Medium Choice Chips -->
+            <fieldset class="finder-fieldset">
+              <legend>1. Which medium are you in the mood for?</legend>
+              <div class="chip-group">
+                <label class="choice-chip">
+                  <input type="radio" name="medium" value="all" checked>
+                  <span>Any</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="medium" value="anime">
+                  <span>Anime</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="medium" value="manga">
+                  <span>Manga</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="medium" value="manhwa">
+                  <span>Manhwa</span>
+                </label>
+                <label class="choice-chip">
+                  <input type="radio" name="medium" value="manhua">
+                  <span>Manhua</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <!-- Question 2: Genre -->
+            <div class="finder-field">
+              <label for="finder-genre">2. Pick a primary genre</label>
+              <select id="finder-genre" class="form-control full-width">
+                <option value="all">Surprise Me (Any Genre)</option>
+                <option value="action">Action</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="comedy">Comedy</option>
+                <option value="mystery">Mystery</option>
+                <option value="romance">Romance</option>
+                <option value="sci-fi">Sci-Fi</option>
+                <option value="slice of life">Slice of Life</option>
+              </select>
+            </div>
+
+            <!-- Question 3: Story Vibe -->
+            <div class="finder-field">
+              <label for="finder-vibe">3. What tone or pacing do you prefer?</label>
+              <select id="finder-vibe" class="form-control full-width">
+                <option value="all">Any Tone</option>
+                <option value="epic">Epic &amp; Grand Adventure</option>
+                <option value="fast-paced">Fast-Paced &amp; Hype</option>
+                <option value="dark">Dark &amp; Intense</option>
+                <option value="lighthearted">Funny &amp; Lighthearted</option>
+                <option value="mind-bending">Clever &amp; Mind-Bending</option>
+                <option value="calm">Calm &amp; Heartwarming</option>
+              </select>
+            </div>
+
+            <!-- Buttons -->
+            <div class="finder-buttons">
+              <button type="submit" class="btn btn-primary">Find My Match</button>
+              <button type="button" id="surprise-btn" class="btn btn-secondary">Surprise Pick</button>
+            </div>
+          </form>
+
+          <!-- Right Panel: Dynamic Recommendations Output -->
+          <div class="results-panel">
+            <div class="results-header">
+              <div>
+                <span class="spotlight-num">RECOMMENDATIONS</span>
+                <h2>Your Shelf Matches</h2>
+              </div>
+              <p id="finder-status" class="finder-status">
+                Choose your preferences on the left and click <strong>Find My Match</strong>.
+              </p>
+            </div>
+
+            <div id="finder-results" class="finder-results-grid">
+              <div class="finder-empty">
+                <p>Your tailored picks will appear here—ready to open directly on AniList.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>

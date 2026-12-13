@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kiroku | Suggest a Title</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SHARED HEADER & NAVBAR ===== -->
+  <header class="site-header">
+    <div class="container nav-wrapper">
+      <a href="index.html" class="brand" aria-label="Kiroku Home">
+        <span class="brand-jp">記録</span>
+        <span class="brand-en">KIROKU</span>
+      </a>
+
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="main-nav" id="main-nav">
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html" class="active">Contact</a></li>
+          <li>
+            <form action="https://anilist.co/search/anime" method="get" target="_blank" class="nav-search">
+              <input type="text" name="search" placeholder="Search AniList..." aria-label="Search AniList">
+              <button type="submit">Go</button>
+            </form>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ===== PAGE 5 MAIN CONTENT ===== -->
+  <main>
+
+    <!-- Page Intro Banner -->
+    <section class="page-banner peach-banner">
+      <div class="container">
+        <p class="peach-eyebrow">COMMUNITY ARCHIVE &middot; FEEDBACK</p>
+        <h1>Suggest a Title</h1>
+        <p class="banner-subtitle">
+          Think a great Anime, Manga, Manhwa, or Manhua is missing from Kiroku? Fill out the form below with your rating and a popular source.
+        </p>
+      </div>
+    </section>
+
+    <!-- Contact Form & Policy Layout -->
+    <section class="section">
+      <div class="container contact-layout">
+
+        <!-- Left: Suggestion Form (Pure HTML5 Validation) -->
+        <form action="#" method="get" class="contact-form-card">
+          <span class="spotlight-num">TITLE SUGGESTION FORM</span>
+          <h2>Share Your Recommendation</h2>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="user-name">Your Name</label>
+              <input type="text" id="user-name" name="name" class="form-control full-width" placeholder="e.g., Alex Chen" required minlength="2">
+            </div>
+
+            <div class="form-group">
+              <label for="user-email">Email Address</label>
+              <input type="email" id="user-email" name="email" class="form-control full-width" placeholder="e.g., alex@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title-language">Original Language</label>
+              <select id="title-language" name="language" class="form-control full-width">
+                <option value="Japanese">Japanese</option>
+                <option value="Korean">Korean</option>
+                <option value="Chinese">Chinese</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="title-format">Medium / Format</label>
+              <select id="title-format" name="format" class="form-control full-width">
+                <option value="Anime">Anime</option>
+                <option value="Manga">Manga</option>
+                <option value="Manhwa">Manhwa</option>
+                <option value="Manhua">Manhua</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="title-name">Title Name</label>
+              <input type="text" id="title-name" name="title" class="form-control full-width" placeholder="e.g., Vinland Saga" required>
+            </div>
+
+            <div class="form-group">
+              <label for="title-rating">Your Rating (1 &ndash; 10)</label>
+              <select id="title-rating" name="rating" class="form-control full-width" required>
+                <option value="">Select a rating...</option>
+                <option value="10/10">10 &mdash; Masterpiece</option>
+                <option value="9/10">9 &mdash; Amazing</option>
+                <option value="8/10">8 &mdash; Very Good</option>
+                <option value="7/10">7 &mdash; Good</option>
+                <option value="6/10">6 &mdash; Decent</option>
+                <option value="5/10 or lower">5 or lower &mdash; Mixed</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="popular-source">Popular Source for This Title</label>
+            <input type="text" id="popular-source" name="source" class="form-control full-width" placeholder="e.g., AniList, MyAnimeList, Crunchyroll, or WEBTOON" required>
+          </div>
+
+          <div class="form-group">
+            <label for="user-message">Why Do You Recommend It? / Message</label>
+            <textarea id="user-message" name="message" rows="4" class="form-control full-width" placeholder="Tell us what makes this story worth adding (minimum 10 characters)..." required minlength="10"></textarea>
+          </div>
+
+          <div class="form-group checkbox-group">
+            <label class="checkbox-label" for="policy-check">
+              <input type="checkbox" id="policy-check" required>
+              <span>I confirm this suggestion contains <strong>no inappropriate content</strong> and no major plot spoilers.</span>
+            </label>
+          </div>
+
+          <p class="static-notice">
+            Static Site Notice: No backend server is connected, so submitting this form does not store or transmit your data.
+          </p>
+
+          <div class="finder-buttons">
+            <button type="submit" class="btn btn-primary">Submit Suggestion</button>
+            <button type="reset" class="btn btn-secondary">Clear Form</button>
+          </div>
+        </form>
+
+        <!-- Right: Guidelines & Disclaimer Sidebar -->
+        <aside class="guidelines-card">
+          <span class="spotlight-num">CONTENT POLICY</span>
+          <h2>Before You Suggest</h2>
+          <p class="guideline-intro">
+            To keep Kiroku clean, safe, and helpful for all visitors, please follow these simple rules:
+          </p>
+
+          <ul class="guideline-list">
+            <li><strong>No Inappropriate Content:</strong> Explicit, hateful, or NSFW titles are strictly excluded from Kiroku.</li>
+            <li><strong>Reputable Sources Only:</strong> Please reference recognized platforms such as AniList, MyAnimeList, Crunchyroll, VIZ, MANGA Plus, or WEBTOON.</li>
+            <li><strong>Accurate Titles:</strong> Use the main English or official title so visitors can look it up easily.</li>
+          </ul>
+        </aside>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== SHARED FOOTER ===== -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <p class="brand">
+          <span class="brand-jp">記録</span>
+          <span class="brand-en">KIROKU</span>
+        </p>
+        <p class="footer-note">
+          A student-built static catalog uniting Anime, Manga, Manhwa, and Manhua. External title links redirect to AniList.
+        </p>
+      </div>
+
+      <div class="footer-links">
+        <h4>Pages</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="explore.html">Explore</a></li>
+          <li><a href="details.html">Details</a></li>
+          <li><a href="interactive.html">Finder</a></li>
+          <li><a href="topic-specific.html">Guide</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-info">
+        <h4>Project Info</h4>
+        <p>Introduction to ICT &mdash; Static HTML, CSS &amp; JS Project.</p>
+        <p>No user data is stored on any server.</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; 2025 Kiroku Archive. Non-commercial educational project.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
