@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Static Websites | baymaxdev</title>
+  <meta name="description" content="A working archive of static HTML, CSS, and JavaScript websites built by baymaxdev.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F7F4EF'/%3E%3Crect x='2' y='2' width='28' height='28' fill='none' stroke='%231A1816' stroke-width='2'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23A33B2B'%3ES%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="page">
+    <header class="masthead">
+      <div class="masthead-left">
+        <a href="./" class="site-mark">baymaxdev</a>
+        <span class="masthead-sep" aria-hidden="true">/</span>
+        <span class="masthead-section">Static Archive</span>
+      </div>
+      <nav class="masthead-nav" aria-label="Primary">
+        <a href="#index">Index</a>
+        <a href="https://github.com/baymaxdev/Static-Wesbites" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-main">
+          <h1 id="page-title">Small sites built with plain HTML, CSS, and JavaScript.</h1>
+          <p class="intro-note">
+            Every folder in this repository is a standalone static project hosted on GitHub Pages. No build steps, no hidden servers, just pages you can open and read directly.
+          </p>
+        </div>
+
+        <dl class="intro-meta" aria-label="Archive summary">
+          <div class="meta-row">
+            <dt>Projects</dt>
+            <dd id="stat-count">01</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Host</dt>
+            <dd>GitHub Pages</dd>
+          </div>
+          <div class="meta-row">
+            <dt>Updated</dt>
+            <dd id="stat-updated">Dec 2026</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="toolbar" aria-label="Filter projects">
+        <div class="filter-group" id="filter-group" role="group" aria-label="Filter by category">
+          <!-- Populated by projects.js -->
+        </div>
+
+        <label class="search-field" for="search-input">
+          <span class="sr-only">Search projects</span>
+          <input
+            type="search"
+            id="search-input"
+            placeholder="Filter by title or stack..."
+            autocomplete="off"
+          >
+        </label>
+      </section>
+
+      <section id="index" class="archive" aria-label="Website directory">
+        <div class="archive-head" aria-hidden="true">
+          <span>No.</span>
+          <span>Project</span>
+          <span>Stack</span>
+          <span>Open</span>
+        </div>
+
+        <div id="project-list" class="project-list">
+          <noscript>
+            <article class="project-entry">
+              <div class="entry-num">01</div>
+              <div class="entry-body">
+                <a href="./KIROKU/" class="entry-thumb-link">
+                  <img src="./KIROKU/images/homePage1.jpg" alt="Kiroku website preview" class="entry-thumb">
+                </a>
+                <div class="entry-copy">
+                  <h2 class="entry-title"><a href="./KIROKU/">KIROKU</a></h2>
+                  <p class="entry-desc">A six-page catalog for Japanese anime and manga, Korean manhwa, and Chinese manhua, with an interactive finder and AniList links.</p>
+                </div>
+              </div>
+              <div class="entry-stack">HTML, CSS, JS</div>
+              <div class="entry-actions">
+                <a href="./KIROKU/" class="action-primary">Visit site</a>
+              </div>
+            </article>
+          </noscript>
+        </div>
+
+        <p id="empty-state" class="empty-state" hidden>
+          No websites match that filter yet.
+        </p>
+      </section>
+    </main>
+
+    <footer class="colophon">
+      <p>Static Websites Archive by <a href="https://github.com/baymaxdev" target="_blank" rel="noopener noreferrer">baymaxdev</a>.</p>
+      <p class="colophon-hint">Add new folders and register them in <code>projects.js</code>.</p>
+    </footer>
+  </div>
+
+  <script src="projects.js"></script>
+</body>
+</html>
