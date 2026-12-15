@@ -9,7 +9,7 @@ A personal archive of the static HTML, CSS, and JavaScript websites I build over
 | # | Project | Description | Stack | Status | Live |
 | - | ------- | ----------- | ----- | ------ | ---- |
 | 01 | [KIROKU](./KIROKU/) | Six-page anime, manga, manhwa, and manhua catalog with an interactive finder and AniList links. | HTML, CSS, JS | Live | [Open](https://baymaxdev.github.io/Static-Wesbites/KIROKU/) |
-| 02 | [KAIRO](./KAIRO/IDEA.md) | Interactive Unix-style browser terminal and mini desktop OS with a virtual filesystem and draggable windows. | Vite, HTML, CSS, JS | Planned | — |
+| 02 | [KAIRO](./KAIRO/) | Interactive Unix-style browser terminal and mini desktop OS with a virtual filesystem and draggable windows. | Vite, HTML, CSS, JS | Coming soon | [Concept](https://baymaxdev.github.io/Static-Wesbites/KAIRO/) |
 
 ## Repository Layout
 
